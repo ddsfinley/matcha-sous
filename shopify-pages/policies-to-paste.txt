@@ -74,3 +74,58 @@ Trade name: Matcha Sous
 Sold by: Presso Inc.
 Email: care@matchasous.com
 Address: 1733 Monrovia Ave., Suite Y, Costa Mesa, CA 92627, United States
+
+============================================================
+BOX: Privacy policy
+============================================================
+What we collect, how we use it, and who we share it with. Effective December 26, 2026.
+
+WHAT WE COLLECT
+
+When you order or write to us, you give us your name, email, shipping and billing address, phone number if you enter one, what you bought, and anything you choose to send, including photos or video. The wholesale form also asks for your company and estimated quantity.
+
+When you visit, Shopify, which runs this store, automatically receives your IP address, browser and device type, and the technical information needed to run and secure the site. If you accept analytics or marketing cookies, it also records the pages you view and what you do in the store, such as adding to the cart.
+
+Payment details go to the payment provider you choose at checkout. We do not see or store your full card number.
+
+HOW WE USE IT
+
+We use this information to process and deliver orders, answer you, handle warranty claims, prevent fraud, meet legal obligations and, if you allow it, understand how the store is used. We send marketing email only if you have agreed to it, and every message has an unsubscribe link.
+
+WHO RECEIVES IT
+
+Shopify, which hosts the store, checkout and our customer records; the payment provider you choose; the carrier that delivers your order; and the services that handle our email and protect our forms from spam. We may also disclose information when the law requires it or to protect our rights.
+
+We do not sell your personal information for money. We do not run targeted advertising today. If you accept marketing cookies, Shopify and its partners may use them to measure marketing and show ads on other websites, which some state laws call "sharing" or "targeted advertising". You can opt out at any time on our Your Privacy Choices (https://matchasous.com/pages/data-sharing-opt-out) page.
+
+Shopify and payment providers also handle some information under their own policies. See Shopify's privacy policy (https://www.shopify.com/legal/privacy).
+
+COOKIES AND TRACKING
+
+Essential cookies keep the cart, checkout and security working. Analytics, marketing and personalization cookies are optional. In the United States we ask first, and they stay off unless you accept them. You can change your choice at any time using the Cookie preferences link at the bottom of each page. You can also block cookies in your browser's settings, though parts of checkout may not work without them.
+
+Shopify and the payment services on this site may collect information about your online activity over time and across different websites. We treat a Global Privacy Control signal from your browser as a request to opt out of any sale or sharing. We do not respond to older "Do Not Track" signals.
+
+If you use the Accessibility button, your display choices are saved in your own browser so they carry over from page to page. They aren't sent to us.
+
+HOW LONG WE KEEP IT
+
+We keep order, payment and warranty records for as long as we need them for orders, warranty claims, disputes, and tax and accounting rules. We keep support messages for as long as we need them to help you and to keep a record of what was agreed. Shopify and payment providers keep information under their own policies.
+
+YOUR CHOICES
+
+You can ask us to tell you what personal information we hold about you and send you a copy, to correct anything that's wrong, or to delete it. You can stop marketing email at any time, using the unsubscribe link in any message or by writing to us.
+
+To make a request, email care@matchasous.com from the address you used with us, or include your name and order details so we can confirm it's you. We'll respond within 45 days. Some records have to be kept even after a deletion request, such as order and payment records needed for tax, accounting or an open warranty claim. If that applies, we'll tell you what we kept and why.
+
+To opt out of any sale, sharing or targeted advertising, use our Your Privacy Choices (https://matchasous.com/pages/data-sharing-opt-out) page.
+
+We won't charge you more or treat you differently for using any of these choices.
+
+A FEW OTHER THINGS
+
+This site isn't directed at children, and by using it you're representing that you're at least the age of majority where you live.
+
+We may update this policy from time to time. If we make a material change to what we collect or how we use it, we'll post the update here with a new effective date at the top of this page.
+
+Matcha Sous is sold by Presso Inc., 1733 Monrovia Ave., Suite Y, Costa Mesa, CA 92627. Questions about your data? Write to care@matchasous.com.

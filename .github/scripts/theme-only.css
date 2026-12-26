@@ -66,3 +66,8 @@ p.paynote a{text-decoration:underline;text-underline-offset:2px}
 .seller{margin-top:12px;font-size:1rem;font-weight:400;line-height:1.5;color:var(--aub-ink);text-align:center}
 .seller a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 footer .seller{margin-top:26px;text-align:left;color:var(--bone)}
+/* cookie preferences: a button that looks like the footer links */
+.cookie-prefs{padding:0;border:0;background:none;font:inherit;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,228,216,.66);cursor:pointer}
+.cookie-prefs:hover{color:var(--copper-soft)}
+.cookie-prefs[hidden]{display:none}
+.a11y-contrast footer .cookie-prefs{color:#fff}
