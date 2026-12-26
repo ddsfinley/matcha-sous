@@ -20,6 +20,7 @@
         {%- endif -%}
       </nav>
     </div>
+    {% render 'seller-line' %}
     <div class="fine">
       <span>&copy; {{ 'now' | date: '%Y' }} Matcha Sous&trade;. All rights reserved.</span>
       {%- if shop.enabled_payment_types.size > 0 -%}<span>{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }} {% endfor -%}</span>{%- endif -%}
