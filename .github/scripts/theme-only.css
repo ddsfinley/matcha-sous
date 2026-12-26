@@ -10,3 +10,9 @@
 .qty{width:5em;padding:8px;margin-left:8px;background:#fff;border:1px solid #857d76;border-radius:var(--radius);font:inherit}
 .ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
 @media (max-width:860px){.ws-grid{grid-template-columns:1fr}}
+
+/* product page: extra photos and the description from the Shopify admin */
+.product-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.product-thumbs img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.product-desc{margin:22px 0;font-size:1rem;line-height:1.65}
+.product-desc p+p{margin-top:12px}
