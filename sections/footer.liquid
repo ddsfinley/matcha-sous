@@ -18,6 +18,8 @@
         {%- if section.settings.email != blank -%}
           <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
         {%- endif -%}
+        {%- comment -%} Opens Shopify's cookie preferences. privacyBanner exists only while the cookie banner is on, so the button stays hidden without it. {%- endcomment -%}
+        <button class="cookie-prefs" type="button" hidden>Cookie preferences</button>
       </nav>
     </div>
     {% render 'seller-line' %}
@@ -43,6 +45,17 @@
     {%- endif -%}
   </div>
 </footer>
+<script>
+  window.addEventListener('load', function () {
+    var b = document.querySelector('.cookie-prefs'), tries = 0;
+    (function check() {
+      if (window.privacyBanner && privacyBanner.showPreferences) {
+        b.hidden = false;
+        b.addEventListener('click', function () { privacyBanner.showPreferences(); });
+      } else if (tries++ < 20) { setTimeout(check, 500); }
+    })();
+  });
+</script>
 
 {% schema %}
 {
