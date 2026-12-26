@@ -60,5 +60,5 @@
 html{scroll-padding-bottom:80px}
 footer{padding-bottom:88px}
 /* returns notice: must be easy to read before buying */
-.paynote{font-size:1rem;color:var(--aub-ink)}
-.paynote a{text-decoration:underline;text-underline-offset:2px}
+.buybox p.paynote,.order p.paynote,p.paynote{font-size:1rem;font-weight:400;color:var(--aub-ink)}
+p.paynote a{text-decoration:underline;text-underline-offset:2px}
