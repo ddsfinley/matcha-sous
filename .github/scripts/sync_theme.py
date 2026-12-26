@@ -73,6 +73,9 @@ def terms(s):
 
 
 def accessibility(s):
+    s = once(s, 'Pages still work when zoomed to 200% and on narrow phone screens.</p>',
+             'Pages still work when zoomed to 200% and on narrow phone screens.</p>\n'
+             '        <p>The Accessibility button in the corner of each store page lets you make text larger, raise the contrast, switch to a simpler font, underline links and stop animations. Your choices are saved in your own browser. The button isn&rsquo;t available on the checkout pages.</p>')
     return once(s, 'Orders are currently placed by email. Once online checkout opens, it will be provided by Shopify, which maintains its own accessibility program for its checkout pages.',
                 'Checkout and payment are provided by Shopify, which maintains its own accessibility program for those pages.')
 
