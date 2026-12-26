@@ -1,0 +1,7 @@
+{%- comment -%} Live price of a product, with the fallback used before one exists. {%- endcomment -%}
+<div class="price">
+  {%- if p != blank -%}
+          <b>{% if p.compare_at_price > p.price %}<span class="sr-only">Price </span>{% endif %}{{ p.price | money_without_trailing_zeros }}</b>
+          {%- if p.compare_at_price > p.price -%}<s><span class="sr-only">Regular price </span>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+  {%- else -%}<b>$149</b>{%- endif -%}
+</div>

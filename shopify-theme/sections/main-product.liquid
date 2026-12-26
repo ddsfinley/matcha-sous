@@ -1,20 +1,20 @@
-<section class="bg-paper" aria-label="{{ product.title }}">
+<section class="bg-paper" aria-label="{{ product.title | escape }}">
   <div class="wrap order">
     <figure class="stage">
       <span class="media-frame">
         {%- if product.featured_image -%}
-          <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | default: product.title }}" width="750" height="1000">
+          <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="750" height="1000">
         {%- else -%}
-          <img src="{{ 'cycle-poster-v2.webp' | asset_url }}" alt="{{ product.title }}" width="1080" height="1440">
+          <img src="{{ 'cycle-poster-v2.webp' | asset_url }}" alt="{{ product.title | escape }}" width="1080" height="1440">
         {%- endif -%}
       </span>
       {%- if product.images.size > 1 -%}
-        <span class="buy-thumb"><img src="{{ product.images[1] | image_url: width: 900 }}" alt="{{ product.images[1].alt | default: product.title }}" width="1320" height="667" loading="lazy"></span>
+        <span class="buy-thumb"><img src="{{ product.images[1] | image_url: width: 900 }}" alt="{{ product.images[1].alt | default: product.title | escape }}" width="1320" height="667" loading="lazy"></span>
       {%- endif -%}
     </figure>
 
     <div class="buybox">
-      <h1>{{ product.title }}</h1>
+      <h1>{{ product.title | escape }}</h1>
       {%- if product.metafields.custom.edition -%}<p class="variant">{{ product.metafields.custom.edition }}</p>{%- endif -%}
       <div class="price">
         <b>{% if product.compare_at_price > product.price %}<span class="sr-only">Price </span>{% endif %}{{ product.price | money_without_trailing_zeros }}</b>
@@ -31,6 +31,7 @@
         rewritten to fix.
       {%- endcomment -%}
       {%- form 'product', product -%}
+        <input type="hidden" name="return_to" value="/checkout">
         {%- if product.variants.size > 1 -%}
           <div class="form" style="margin-bottom:18px">
             <label for="pv">Option</label>
@@ -64,8 +65,13 @@
 
       <div class="assure">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg> {{ section.settings.assure_1 }}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> {{ section.settings.assure_2 }}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> <a href="/pages/limited-warranty">{{ section.settings.assure_2 }}</a></span>
       </div>
+      {%- if section.settings.p65_chemical != blank -%}
+        <p class="p65-link">
+          <a href="#prop65"><svg class="p65-mark" viewBox="0 0 24 22" role="img" aria-label="Warning symbol"><path d="M12 1.6 22.6 20H1.4Z" fill="#ffed00" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.7v6.1" stroke="#000" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.3"/></svg>WARNING: California Prop 65</a>
+        </p>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -78,7 +84,8 @@
     { "type": "text", "id": "shipping_estimate", "label": "Estimated shipping timeframe (leave blank until confirmed)", "info": "No ship date has been confirmed anywhere in this project yet. A placeholder here would be a real claim shown to a paying customer - leave it blank until there's an actual timeframe. The line is hidden while this is blank." },
     { "type": "text", "id": "paynote", "label": "Note under the button", "default": "Payment is collected when you reserve. Cancel any time before it ships, for a full refund." },
     { "type": "text", "id": "assure_1", "label": "Assurance 1", "default": "Free nationwide shipping" },
-    { "type": "text", "id": "assure_2", "label": "Assurance 2", "default": "One-year limited warranty" }
+    { "type": "text", "id": "assure_2", "label": "Assurance 2", "default": "One-year limited warranty" },
+    { "type": "text", "id": "p65_chemical", "label": "Prop 65: chemical named in the warning", "default": "DEHP", "info": "Must match the Buy box and Footer sections. Leave blank to hide the warning link." }
   ]
 }
 {% endschema %}

@@ -1,13 +1,13 @@
-<section aria-label="{{ blog.title }}">
+<section aria-label="{{ blog.title | escape }}">
   <div class="wrap">
     <div class="head head--idx"><div class="head-body">
       
-      <h1 class="display">{{ blog.title }}</h1>
+      <h1 class="display">{{ blog.title | escape }}</h1>
     </div></div>
     <div class="jlist">
       {%- for article in blog.articles -%}
         <a class="jrow" href="{{ article.url }}">
-          <h2>{{ article.title }}</h2>
+          <h2>{{ article.title | escape }}</h2>
           <p>{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
         </a>
       {%- endfor -%}

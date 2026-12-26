@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/poiret-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-bleed.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=89">
+<link rel="stylesheet" href="assets/css/site.css?v=90">
 
 <script type="application/ld+json">
 {
@@ -106,7 +106,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announce">The Hands-Free Matcha Mixer</div>
+<div class="announce" role="region" aria-label="Announcement">The Hands-Free Matcha Mixer</div>
 
 <header class="top">
   <div class="wrap">
@@ -123,7 +123,7 @@
   </div>
 </header>
 <nav class="subnav" aria-label="Sections">
-  <a href="#order">Shop</a><a href="how-to-use.html">How it works</a><a href="faq.html">FAQ</a>
+  <a href="#order">Shop</a><a href="how-to-use.html">How it works</a><a href="about.html">Our story</a><a href="faq.html">FAQ</a>
 </nav>
 
 <main id="main">
@@ -187,7 +187,7 @@
         <h2 class="display">The ritual is yours. <em>The cycle is Sous.</em></h2>
       </div></div>
       <div class="steps steps--4" style="row-gap:44px">
-        <div class="step"><span class="num">01</span><h3>Add water</h3><p>Pour water into the mixing cup before adding matcha. Use the etched 40, 80 or 120&nbsp;ml guide according to your preparation. For hot matcha, around 80&deg;C / 175&deg;F is a useful place to begin, though a particular tea may prefer something different.</p></div>
+        <div class="step"><span class="num">01</span><h3>Add water</h3><p>Pour water into the mixing cup before adding matcha. Use the etched 40, 80 or 120&nbsp;ml guide according to your preparation. For hot matcha, use water at 175&deg;F / 79&deg;C or cooler, never hotter, though a particular tea may prefer something different.</p></div>
         <div class="step"><span class="num">02</span><h3>Sift matcha</h3><p>Measure your matcha and sift it directly over the water.</p></div>
         <div class="step"><span class="num">03</span><h3>Select + start</h3><p>Choose a saved setting, or customize one to your own speed and run time. Press start and let it run: it stops on its own when your matcha is ready.</p></div>
         <div class="step"><span class="num">04</span><h3>Serve + enjoy</h3><p>Serve it straight, build it over ice or finish it with milk. Rinse. Repeat.</p></div>
@@ -272,24 +272,25 @@
   <!-- ============ PRODUCT ============ -->
   <section id="order" aria-label="Buy Matcha Sous">
     <div class="wrap order">
-      <figure class="stage">
-        <span class="media-frame">
-          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/cycle-poster-v2.webp" width="1080" height="1440" aria-label="Matcha Sous finishing its cycle: the vortex turning in the cup while the timer counts down on the base">
-            <source src="assets/vid/cycle-1080-v4.webm" type="video/webm">
-            <source src="assets/vid/cycle-1080-v4.mp4" type="video/mp4">
-          </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
-          </button>
-        </span>
-        <span class="buy-thumb"><img src="assets/img/photo-case.webp" alt="The Matcha Sous presentation case" width="1320" height="667" loading="lazy"></span>
-      </figure>
       <div class="buybox">
         <p class="preorder">Matcha Sous</p>
         <div class="price"><b><span class="sr-only">Preorder price </span>$149</b> <s><span class="sr-only">Regular price </span>$159</s></div>
         <p class="closer">A hands-free matcha mixer, designed to earn a permanent spot on your counter.</p>
         <p class="warranty-notice">Includes a One-Year Limited Warranty beginning on purchase. <a class="textlink" href="warranty.html">View complete warranty</a></p>
+        <!-- CHECKOUT: this is the single place the buy action is defined. When the hosted
+     store is live, replace the href below with the checkout URL and change the
+     label back to "Shop Matcha Sous". Until then the button opens a reservation
+     email, which works today; the previous placeholder URL did not resolve and
+     the button did nothing at all. -->
+        <a class="btn btn-primary btn-lg btn-block" href="mailto:care@matchasous.com?subject=Matcha%20Sous%20reservation&body=I%27d%20like%20to%20reserve%20a%20Matcha%20Sous%20at%20%24149.%0A%0AName%3A%0AShipping%20address%20%28US%20only%29%3A%0A%0AI%20understand%20payment%20is%20collected%20when%20I%20place%20this%20reservation%2C%20and%0Athat%20I%20can%20cancel%20any%20time%20before%20it%20ships%2C%20for%20a%20full%20refund.%0A">Reserve your Sous<span class="sr-only"> (opens your email app)</span></a>
+        <!-- SHIP WINDOW: the highest-value line still missing from this page.
+     Preorders with no stated window are the largest single driver of card
+     disputes, and nothing on this site currently says when a unit arrives.
+     The moment the manufacturer gives a month, uncomment the line below and
+     fill it in. A month is enough; do not promise a date.
+        <p class="shipwindow">First units ship <b>MONTH YEAR</b>.</p>
+-->
+        <p class="paynote">Payment is collected when you reserve. Cancel any time before it ships, for a full refund.</p>
         <ul class="inc">
           <li>Stainless-steel mixing cup with silicone sleeve</li>
           <li>Three saved settings</li>
@@ -306,20 +307,6 @@
           <li>USB-C charging cable</li>
           <li>User manual</li>
         </ul>
-        <!-- CHECKOUT: this is the single place the buy action is defined. When the hosted
-     store is live, replace the href below with the checkout URL and change the
-     label back to "Shop Matcha Sous". Until then the button opens a reservation
-     email, which works today; the previous placeholder URL did not resolve and
-     the button did nothing at all. -->
-        <a class="btn btn-primary btn-lg btn-block" href="mailto:care@matchasous.com?subject=Matcha%20Sous%20reservation&body=I%27d%20like%20to%20reserve%20a%20Matcha%20Sous%20at%20%24149.%0A%0AName%3A%0AShipping%20address%20%28US%20only%29%3A%0A%0AI%20understand%20payment%20is%20collected%20when%20I%20place%20this%20reservation%2C%20and%0Athat%20I%20can%20cancel%20any%20time%20before%20it%20ships%2C%20for%20a%20full%20refund.%0A">Reserve your Sous<span class="sr-only"> (opens your email app)</span></a>
-        <!-- SHIP WINDOW: the highest-value line still missing from this page.
-     Preorders with no stated window are the largest single driver of card
-     disputes, and nothing on this site currently says when a unit arrives.
-     The moment the manufacturer gives a month, uncomment the line below and
-     fill it in. A month is enough; do not promise a date.
-        <p class="shipwindow">First units ship <b>MONTH YEAR</b>.</p>
--->
-        <p class="paynote">Payment is collected when you reserve. Cancel any time before it ships, for a full refund.</p>
         <div class="assure">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg> Free nationwide shipping</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> <a href="warranty.html">One-year limited warranty</a></span>
@@ -330,6 +317,19 @@
      for the full compliance reasoning and what removing it means. Not
      mirrored to stockists.html, which still carries both halves. -->
       </div>
+      <figure class="stage">
+        <span class="media-frame">
+          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/cycle-poster-v2.webp" width="1080" height="1440" aria-label="Matcha Sous finishing its cycle: the vortex turning in the cup while the timer counts down on the base">
+            <source src="assets/vid/cycle-1080-v4.webm" type="video/webm">
+            <source src="assets/vid/cycle-1080-v4.mp4" type="video/mp4">
+          </video>
+          <button class="vid-toggle" type="button" aria-label="Pause video">
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </span>
+        <span class="buy-thumb"><img src="assets/img/photo-case.webp" alt="The Matcha Sous presentation case" width="1320" height="667" loading="lazy"></span>
+      </figure>
     </div>
   </section>
 
@@ -418,8 +418,8 @@ document.querySelectorAll('.vid-toggle').forEach(function(btn){
   var pauseIcon = btn.querySelector('.ic-pause'), playIcon = btn.querySelector('.ic-play');
   var sync = function(){
     var playing = !vid.paused;
-    pauseIcon.hidden = !playing;
-    playIcon.hidden = playing;
+    pauseIcon.toggleAttribute('hidden', !playing);
+    playIcon.toggleAttribute('hidden', playing);
     btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
   };
   btn.addEventListener('click', function(){

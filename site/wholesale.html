@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/poiret-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=89">
+<link rel="stylesheet" href="assets/css/site.css?v=90">
 
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announce">The Hands-Free Matcha Mixer</div>
+<div class="announce" role="region" aria-label="Announcement">The Hands-Free Matcha Mixer</div>
 
 <header class="top">
   <div class="wrap">
@@ -51,6 +51,9 @@
     </nav>
   </div>
 </header>
+<nav class="subnav" aria-label="Sections">
+  <a href="index.html#order">Shop</a><a href="how-to-use.html">How it works</a><a href="about.html">Our story</a><a href="faq.html">FAQ</a>
+</nav>
 
 <main id="main">
   <section class="pagehero">
@@ -69,6 +72,7 @@
         <div class="step"><span class="num">03</span><h3>Trainable</h3><p>A house method becomes easier to teach and easier to reproduce across a team.</p></div>
         <div class="step"><span class="num">04</span><h3>Flexible</h3><p>Straight matcha, concentrated latte bases and seasonal drinks can all be prepared from the same compact unit.</p></div>
       </div>
+    </div>
   </section>
 
   <section class="bg-paper" aria-label="Enquiry form">
@@ -79,12 +83,13 @@
           <p class="lead" style="font-size:1rem">Send the form and we reply within one business day, or write directly to <a class="textlink" href="mailto:wholesale@matchasous.com">wholesale@matchasous.com</a>.</p>
         </div>
         <form class="form formcard" id="wsform">
+          <p class="formnote">All fields are required unless marked optional.</p>
           <div class="two">
-            <div><label for="name">Name</label><input id="name" name="Name" required></div>
-            <div><label for="company">Company / venue</label><input id="company" name="Company" required></div>
+            <div><label for="name">Name</label><input id="name" name="Name" autocomplete="name" required></div>
+            <div><label for="company">Company / venue</label><input id="company" name="Company" autocomplete="organization" required></div>
           </div>
           <div class="two">
-            <div><label for="email">Email</label><input id="email" name="Email" type="email" required></div>
+            <div><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" required></div>
             <div>
               <label for="units">Estimated units</label>
               <select id="units" name="Units">
@@ -92,7 +97,7 @@
               </select>
             </div>
           </div>
-          <div><label for="msg">Your matcha program</label><textarea id="msg" name="Message" rows="5" placeholder="Volume per day, timeline, locations…"></textarea></div>
+          <div><label for="msg">Your matcha program (optional)</label><textarea id="msg" name="Message" rows="5" placeholder="Volume per day, timeline, locations…"></textarea></div>
           <button class="btn btn-primary btn-block" type="submit">Send enquiry</button>
           <p class="formnote">Submitting opens a pre-filled email from your mail app. Nothing is stored on this site.</p>
         </form>
@@ -119,7 +124,6 @@
     </div>
     <div class="fine">
       <span>© 2026 Matcha Sous™. All rights reserved.</span>
-      <span>VISA · MC · AMEX · PAYPAL · APPLE PAY</span>
     </div>
   </div>
 </footer>

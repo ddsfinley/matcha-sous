@@ -60,6 +60,7 @@ def main():
             pg.goto('file://' + path)
             pg.wait_for_timeout(500)
             pg.evaluate("()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
+            pg.evaluate("()=>document.querySelectorAll('details').forEach(d=>d.open=true)")
             pg.wait_for_timeout(300)
             pg.add_script_tag(content=axe_js)
             axe_result = pg.evaluate("""async () => {

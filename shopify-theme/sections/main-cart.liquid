@@ -8,11 +8,11 @@
             <div class="split-item" style="align-items:center">
               <b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>
               <div>
-                <h3>{{ item.product.title }}</h3>
+                <h2>{{ item.product.title | escape }}</h2>
                 <p>{{ item.variant.title | remove: 'Default Title' }} · {{ item.final_line_price | money }}</p>
-                <p><label for="q{{ forloop.index }}" class="muted">Qty</label>
-                  <input id="q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:5em;padding:8px;margin-left:8px">
-                  <a class="textlink" style="margin-left:14px" href="{{ item.url_to_remove }}">Remove</a>
+                <p><label for="q{{ forloop.index }}" class="muted">Qty<span class="sr-only"> of {{ item.title | escape }}</span></label>
+                  <input id="q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="qty">
+                  <a class="textlink" style="margin-left:14px" href="{{ item.url_to_remove }}">Remove<span class="sr-only"> {{ item.title | escape }}</span></a>
                 </p>
               </div>
             </div>

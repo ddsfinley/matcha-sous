@@ -105,3 +105,26 @@ handling, Prop 65, SMS consent if used.
 Checkout keyboard and screen-reader test, alt text on product photos, cookie
 banner, accessibility and privacy pages, network check for trackers, test
 purchase and refund on three devices, receipts, tax, HTTPS.
+
+---
+
+## Update, December 26, 2026
+
+A deeper audit found that some items marked Pass above were not. Fixed since:
+
+- **Video pause button:** the one on the buy-box video was off-screen on
+  phones and both icons showed at once. The automated scan does not catch this.
+- **Phone menu:** every page except the homepage had none below 820px.
+- **Contrast:** links inside collapsed FAQ answers, form borders and the pause
+  icon were below the WCAG minimum. The scan skipped collapsed answers; it now
+  opens them.
+- **Enlarged text, table headers, autocomplete, cart labels, password error.**
+- **Security:** the Shopify search page printed the search text unescaped
+  (cross-site scripting). The deploy now publishes from an allow-list, and each
+  static page carries a content security policy.
+- **Safety text:** water temperature and cleaning steps now follow the manual
+  (175F/79C maximum, sharp drive pin, hand wash only).
+
+Tested in Chromium at 1440, 768, 390 and 320 px: 15 static pages, plus the
+Shopify theme rendered with sample data. Not yet tested on a live store,
+in Safari, or with a real screen reader.

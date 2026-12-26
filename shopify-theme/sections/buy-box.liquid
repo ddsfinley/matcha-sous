@@ -1,24 +1,6 @@
 {%- assign p = section.settings.product | default: collections.all.products.first -%}
 <section id="order" aria-label="Buy">
   <div class="wrap order">
-    <figure class="stage">
-      <span class="media-frame">
-        {%- if p != blank and p.featured_image -%}
-          <img src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.featured_image.alt | default: p.title }}" width="750" height="1000" loading="lazy">
-        {%- else -%}
-          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="{{ 'cycle-poster-v2.webp' | asset_url }}" width="1080" height="1440" aria-label="A full mixing cycle in the Matcha Sous cup">
-            <source src="{{ 'cycle-1080-v4.webm' | asset_url }}" type="video/webm">
-            <source src="{{ 'cycle-1080-v4.mp4' | asset_url }}" type="video/mp4">
-          </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
-          </button>
-        {%- endif -%}
-      </span>
-      <span class="buy-thumb"><img src="{{ 'photo-case.webp' | asset_url }}" alt="The Matcha Sous presentation case" width="1320" height="667" loading="lazy"></span>
-    </figure>
-
     <div class="buybox">
       {%- if section.settings.eyebrow != blank -%}<p class="preorder">{{ section.settings.eyebrow }}</p>{%- endif -%}
       {%- if section.settings.variant_line != blank -%}<p class="variant">{{ section.settings.variant_line }}</p>{%- endif -%}
@@ -48,26 +30,7 @@
       {%- endif -%}
 
       {%- if section.settings.warranty_notice != blank -%}
-        <p class="warranty-notice">{{ section.settings.warranty_notice }} <a class="textlink" href="{% if section.settings.warranty_page != blank %}{{ section.settings.warranty_page }}{% else %}#{% endif %}">View complete warranty</a></p>
-      {%- endif -%}
-
-      {%- assign feature_blocks = section.blocks | where: "type", "item" -%}
-      {%- if feature_blocks.size > 0 -%}
-        <ul class="inc">
-          {%- for block in feature_blocks -%}
-            <li {{ block.shopify_attributes }}>{{ block.settings.item }}{% if block.settings.note != blank %} <span>{{ block.settings.note }}</span>{% endif %}</li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-
-      {%- assign box_blocks = section.blocks | where: "type", "box_item" -%}
-      {%- if box_blocks.size > 0 -%}
-        <p style="margin-top:24px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)">{{ section.settings.box_heading }}</p>
-        <ul class="inc">
-          {%- for block in box_blocks -%}
-            <li {{ block.shopify_attributes }}>{{ block.settings.item }}</li>
-          {%- endfor -%}
-        </ul>
+        <p class="warranty-notice">{{ section.settings.warranty_notice }} <a class="textlink" href="{{ section.settings.warranty_page | default: '/pages/limited-warranty' }}">View complete warranty</a></p>
       {%- endif -%}
 
       {%- if p != blank -%}
@@ -79,6 +42,7 @@
           promising the same behaviour from two different entry points.
         {%- endcomment -%}
         {%- form 'product', p, id: 'buy-form' -%}
+        <input type="hidden" name="return_to" value="/checkout">
           {%- if p.variants.size > 1 -%}
             <div class="form" style="margin-bottom:18px">
               <label for="variant">Option</label>
@@ -101,9 +65,28 @@
 
       {%- if section.settings.paynote != blank -%}<p class="paynote">{{ section.settings.paynote }}</p>{%- endif -%}
 
+      {%- assign feature_blocks = section.blocks | where: "type", "item" -%}
+      {%- if feature_blocks.size > 0 -%}
+        <ul class="inc">
+          {%- for block in feature_blocks -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.item }}{% if block.settings.note != blank %} <span>{{ block.settings.note }}</span>{% endif %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- assign box_blocks = section.blocks | where: "type", "box_item" -%}
+      {%- if box_blocks.size > 0 -%}
+        <p style="margin-top:24px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)">{{ section.settings.box_heading }}</p>
+        <ul class="inc">
+          {%- for block in box_blocks -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.item }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
       <div class="assure">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg> {{ section.settings.assure_1 }}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> {% if section.settings.warranty_page != blank %}<a href="{{ section.settings.warranty_page }}">{{ section.settings.assure_2 }}</a>{% else %}{{ section.settings.assure_2 }}{% endif %}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> <a href="{{ section.settings.warranty_page | default: '/pages/limited-warranty' }}">{{ section.settings.assure_2 }}</a></span>
       </div>
       {%- comment -%}
         PROP 65. A legal statement, not copy. It is a setting so a merchant can
@@ -132,6 +115,24 @@
         </p>
       {%- endif -%}
     </div>
+
+    <figure class="stage">
+      <span class="media-frame">
+        {%- if p != blank and p.featured_image -%}
+          <img src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="750" height="1000" loading="lazy">
+        {%- else -%}
+          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="{{ 'cycle-poster-v2.webp' | asset_url }}" width="1080" height="1440" aria-label="A full mixing cycle in the Matcha Sous cup">
+            <source src="{{ 'cycle-1080-v4.webm' | asset_url }}" type="video/webm">
+            <source src="{{ 'cycle-1080-v4.mp4' | asset_url }}" type="video/mp4">
+          </video>
+          <button class="vid-toggle" type="button" aria-label="Pause video">
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        {%- endif -%}
+      </span>
+      <span class="buy-thumb"><img src="{{ 'photo-case.webp' | asset_url }}" alt="The Matcha Sous presentation case" width="1320" height="667" loading="lazy"></span>
+    </figure>
   </div>
 </section>
 
@@ -146,7 +147,7 @@
     { "type": "text", "id": "variant_line", "label": "Descriptor line (blank to hide)" },
     { "type": "text", "id": "closer", "label": "Line above the spec list", "default": "A hands-free matcha mixer, designed to earn a permanent spot on your counter." },
     { "type": "text", "id": "warranty_notice", "label": "Warranty notice (blank to hide)", "default": "Includes a One-Year Limited Warranty beginning on purchase.", "info": "Must match the terms on the warranty page exactly - see that page's own README notes before changing the warranty start date." },
-    { "type": "url", "id": "warranty_page", "label": "Warranty page link" },
+    { "type": "url", "id": "warranty_page", "label": "Warranty page link (blank: the Limited Warranty page)" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Reserve your Sous" },
     { "type": "text", "id": "paynote", "label": "Note under the button", "default": "Payment is collected when you reserve. Cancel any time before it ships, for a full refund." },
     { "type": "text", "id": "box_heading", "label": "“What's included” heading", "default": "What's included" },

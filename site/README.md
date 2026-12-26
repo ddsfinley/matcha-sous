@@ -381,9 +381,8 @@ page reads as an editorial index rather than a stack of identical blocks.
 
 ## Launch checklist
 0. **Shopify**: `shopify-theme/` is now an Online Store 2.0 theme carrying
-   this design (see `shopify-theme/SHOPIFY-SETUP.md`), packaged as
-   `matcha-sous-shopify-theme.zip`. Upload, then create the product and
-   select it in the Hero and Buy box sections to switch on real checkout.
+   this design, connected through the `shopify-live` branch. See
+   `shopify-theme/SHOPIFY-SETUP.md`.
 1. **Checkout**: the buy button is now a **working reservation**, not a dead
    link. It opens a pre-filled email to `care@matchasous.com` and is labelled
    "Reserve your Sous", with `Payment is collected when you reserve. Cancel
@@ -399,7 +398,8 @@ page reads as an editorial index rather than a stack of identical blocks.
    anchor to `#order`, so nothing else needs touching.
    The reservation copy also answers "when does it ship", which nothing on the
    site did before: no date is claimed, but no money moves until one exists.
-1b. **Price: $179, one price.** Set by the founder. History: $199 → $179 →
+1b. **Price: superseded. The founder has since set $149 for preorders and
+   $159 after launch.** Before that: $179, one price. History: $199 → $179 →
    $150 → **$179**. No preorder discount and nothing bundled.
    **Landed cost is $60, confirmed by the founder** (not FOB — landed).
 

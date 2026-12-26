@@ -1,40 +1,44 @@
 # Matcha Sous — Shopify theme
 
 An Online Store 2.0 theme carrying the current matchasous.com design: bone
-ground, aubergine anchors, copper accents, Cormorant Garamond + Jost.
+ground, aubergine anchors, copper accents, Poiret One + Jost.
 
-## Upload
+## Connect
 
-1. Shopify admin → **Online Store → Themes → Add theme → Upload zip file**
-2. Select `matcha-sous-shopify-theme.zip`
-3. **Customize** to preview, then **Publish** when it looks right.
+1. Shopify admin → **Online Store** (that page is the theme list) →
+   **Import → Connect from GitHub** → `ddsfinley` / `matcha-sous` / branch
+   `shopify-live`, then **Publish** it.
+2. From then on every push to `shopify-live` updates that theme. If it is the
+   published theme, changes go live straight away.
+3. No GitHub? Build a zip on demand and use **Import → Upload zip file**:
+   `cd shopify-theme && zip -r ../matcha-sous-shopify-theme.zip . -x SHOPIFY-SETUP.md`
 
 ## First-run checklist
 
-1. **Create the product** — Products → Add product → "Matcha Sous", price
-   $179, upload the photography, set inventory. Then in the theme editor open
-   the **Buy box** and **Hero** sections and select that product; the buy box
-   switches to a real add-to-cart form and Shopify's checkout.
-   Until a product is selected the buy box shows the fallback price and links
-   to the catalogue, so the page never looks broken.
-2. **Menus** — Navigation → create `main-menu` (Shop / How it works / Our story
-   / Journal / FAQ / Wholesale) and `footer`. The header and footer sections
-   read whichever menus you pick.
-3. **Blog** — the Journal strip reads the blog handle set in that section
-   (`news` by default). Create the blog and posts, or change the handle.
-4. **Pages** — create "Our story", "FAQ", "Wholesale" and "Limited Warranty"
-   pages and point the menu at them; they render through `templates/page.json`.
-   Copy the warranty page's body text verbatim from `site/warranty.html`'s
-   `.prose` sections — don't rephrase it, it's a legal disclosure, not
-   marketing copy. Name the How it works page exactly "How it works" and the
-   warranty page "Limited Warranty": the homepage's "See starting recipes"
-   and "See how it works" links go to `/pages/how-it-works`, and Shopify
-   builds that address from the page title.
-5. **Buy box warranty link** — once the Limited Warranty page exists, open
-   the **Buy box** section and set "Warranty page link" to it, so the
-   buy box's "Includes a One-Year Limited Warranty..." line links somewhere
-   real instead of `#`.
-6. **Announcement bar** — edit the text in the theme editor.
+1. **Store name** — Settings → General → "Matcha Sous".
+2. **Product** — "Matcha Sous", price $149, photos with alt text, stock. The
+   buy box uses the first product automatically.
+3. **Pages** — create nine blank pages with exactly these titles. Their text
+   comes from the theme, so leave the content empty: How it works, Our story,
+   FAQ, Wholesale, Where to buy, Limited Warranty, Terms of sale, Privacy
+   Policy, Accessibility.
+4. **Menus** — nothing to do. The header and footer carry their own links
+   unless you choose a menu in the theme editor.
+5. **Cookie banner** — Settings → Customer privacy, on for every region sold
+   to, including the US. The privacy policy promises it. Then load the store
+   in a private window and check which cookies are set before consent.
+6. **Test order** — confirm "Reserve your Sous" goes to checkout, the tax and
+   shipping are right, and the emails arrive. Then remove the password page.
+
+## Editing
+
+- Inner pages and the stylesheet: edit `site/`, then run
+  `python3 .github/scripts/sync_theme.py`. Do not edit `snippets/page-*.liquid`
+  or `assets/base.css` by hand.
+- Differences between the two versions (checkout wording, the wholesale form)
+  are listed in that script.
+- Never give a text setting an empty `"default": ""`. Shopify silently drops
+  every template that uses the section.
 
 ## Structure
 
@@ -43,8 +47,8 @@ ground, aubergine anchors, copper accents, Cormorant Garamond + Jost.
 - `sections/` — every homepage block is an editable section with presets, so
   the whole page can be reordered in the theme editor without code.
 - `templates/*.json` — which sections each template renders.
-- `assets/base.css` — the site stylesheet, unchanged apart from the font
-  declarations, which move to `theme.liquid` so they can use `asset_url`.
+- `assets/base.css` — generated from the site stylesheet.
+- `snippets/page-*.liquid` — generated from the site pages.
 - `assets/` — photography, the looping video, wordmarks, favicon, fonts.
 
 ## Notes

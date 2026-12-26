@@ -17,8 +17,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow one concurrent deployment; don't cancel an in-progress production deploy.
 concurrency:
@@ -26,17 +24,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # Deploys /site as the Pages root, not the repo root. The repo root
       # carries an older, unrelated build of this site (its own index.html,
@@ -51,13 +43,26 @@ jobs:
       # the source carries internal reasoning (pricing, disputes, Prop 65)
       # that view-source would otherwise expose. Source files are untouched.
       - name: Build public copy
-        run: python3 .github/scripts/build_public.py "./${{ inputs.target }}" ./_public
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python3 .github/scripts/build_public.py "./$TARGET" ./_public
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: "./_public"
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job can publish; the build above can only read the code.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

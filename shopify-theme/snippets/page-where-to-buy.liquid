@@ -1,0 +1,47 @@
+{%- comment -%} Generated from site/ by .github/scripts/sync_theme.py. Edit the page there, not here. {%- endcomment -%}
+<section class="pagehero">
+    <div class="wrap inner">
+      <h1 class="display">Direct, <em>and soon in good company.</em></h1>
+      <p class="lead">Matcha Sous ships direct from us, anywhere in the US. A small number of cafés and shops will carry it as the first run lands.</p>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-label="Buy direct">
+    <div class="wrap order">
+      <figure class="stage">
+        <span class="media-frame">
+          <img src="{{ 'photo-profile.webp' | asset_url }}" alt="Matcha Sous, matte black base with stainless cup" width="750" height="1000" loading="lazy">
+        </span>
+      </figure>
+      <div class="buybox">
+        <p class="preorder">Direct from us</p>
+        {%- render 'price', p: collections.all.products.first -%}
+        <p class="closer">It cannot fix a bad matcha. It will not miss on a good one.</p>
+        <a class="btn btn-primary btn-lg btn-block" href="/#order">Reserve your Sous</a>
+        <div class="assure">
+          <span style="display:block">Shipped free within the US, with the <a href="/pages/limited-warranty">full warranty</a>.</span>
+        </div>
+                <p class="p65-link">
+          <a href="#prop65"><svg class="p65-mark" viewBox="0 0 24 22" role="img" aria-label="Warning symbol"><path d="M12 1.6 22.6 20H1.4Z" fill="#ffed00" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.7v6.1" stroke="#000" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.3"/></svg>WARNING: California Prop 65</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+    <section aria-label="Stockists">
+    <div class="wrap">
+      <div class="head head--idx"><div class="head-body">
+        <h2 class="display">Over the counter.</h2>
+      </div></div>
+
+      <ul class="stockists">
+              </ul>
+
+      <p class="empty">No stockists yet. The first run goes out direct. If you run a café or a shop and would like to carry it, we would like to hear from you.</p>
+
+      <div style="margin-top:34px;display:flex;gap:16px;flex-wrap:wrap">
+        <a class="btn btn-outline" href="/pages/wholesale">Wholesale enquiries</a>
+        <a class="textlink" href="/#order">Preorder direct <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>

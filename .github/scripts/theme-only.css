@@ -1,0 +1,12 @@
+/* ---------- Shopify theme only ----------
+   Everything above is generated from site/assets/css/site.css by
+   .github/scripts/sync_theme.py. Edit that file (or theme-only.css for the
+   rules below), then run the script. */
+/* .split: used by sections/main-cart.liquid and how-it-works.liquid */
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.split h2.display{font-size:clamp(2.3rem,4.6vw,3.6rem);letter-spacing:0}
+.split .lead{margin-top:16px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:26px}}
+.qty{width:5em;padding:8px;margin-left:8px;background:#fff;border:1px solid #857d76;border-radius:var(--radius);font:inherit}
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+@media (max-width:860px){.ws-grid{grid-template-columns:1fr}}

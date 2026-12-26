@@ -1,0 +1,60 @@
+{%- comment -%} Generated from site/ by .github/scripts/sync_theme.py. Edit the page there, not here. {%- endcomment -%}
+<section class="pagehero">
+    <div class="wrap inner">
+      <h1 class="display">The hundredth cup <em>still carries your name.</em></h1>
+      <p class="lead">A house matcha is more than the tea in the tin. It is the water, the ratio, the preparation and the expectation that a guest ordering it at the end of a rush receives the same standard as the guest who ordered the first one of the morning.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <h2 class="sr-only">Why cafés use Matcha Sous</h2>
+      <div class="steps steps--4">
+        <div class="step"><span class="num">01</span><h3>Hands-free</h3><p>Start the cycle and continue service.</p></div>
+        <div class="step"><span class="num">02</span><h3>Repeatable</h3><p>The programmed preparation stays consistent even as the pace of service changes.</p></div>
+        <div class="step"><span class="num">03</span><h3>Trainable</h3><p>A house method becomes easier to teach and easier to reproduce across a team.</p></div>
+        <div class="step"><span class="num">04</span><h3>Flexible</h3><p>Straight matcha, concentrated latte bases and seasonal drinks can all be prepared from the same compact unit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-label="Enquiry form">
+    <div class="wrap ws-grid">
+      <div>
+        <div class="head" style="margin-bottom:26px">
+          <h2 class="display">Tell us about the room.</h2>
+          <p class="lead" style="font-size:1rem">Send the form and we reply within one business day, or write directly to <a class="textlink" href="mailto:wholesale@matchasous.com">wholesale@matchasous.com</a>.</p>
+        </div>
+        {% form 'contact', id: 'wsform' %}<div class="form formcard">
+          {%- if form.posted_successfully? -%}<p id="ws-status" role="status" tabindex="-1"><b>Thank you.</b> Your enquiry is on its way. We reply within one business day.</p>{%- endif -%}
+          {%- if form.errors -%}<div id="ws-status" role="alert" tabindex="-1"><b>Your enquiry was not sent.</b> {{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Type]" value="Wholesale enquiry">
+          <p class="formnote">All fields are required unless marked optional.</p>
+          <div class="two">
+            <div><label for="name">Name</label><input id="name" name="contact[name]" autocomplete="name" required></div>
+            <div><label for="company">Company / venue</label><input id="company" name="contact[Company]" autocomplete="organization" required></div>
+          </div>
+          <div class="two">
+            <div><label for="email">Email</label><input id="email" name="contact[email]" type="email" autocomplete="email" required></div>
+            <div>
+              <label for="units">Estimated units</label>
+              <select id="units" name="contact[Estimated units]">
+                <option>5–10</option><option>10–25</option><option>25–50</option><option>50+</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="msg">Your matcha program (optional)</label><textarea id="msg" name="contact[body]" rows="5" placeholder="Volume per day, timeline, locations…"></textarea></div>
+          <button class="btn btn-primary btn-block" type="submit">Send enquiry</button>
+          <p class="formnote">We only use these details to answer your enquiry.</p>
+        </div>{% endform %}
+      </div>
+      <figure class="stage" style="align-self:start">
+        <span class="media-frame">
+          <img src="{{ 'photo-kit.webp' | asset_url }}" alt="Matcha Sous case and contents, as supplied to trade accounts" width="1200" height="1000" loading="lazy">
+          <span class="media-tag">Trade supply · full case</span>
+        </span>
+      </figure>
+    </div>
+  </section>
+
+<script>(function () { var s = document.getElementById('ws-status'); if (s) s.focus(); })();</script>
