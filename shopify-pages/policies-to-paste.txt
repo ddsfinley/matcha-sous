@@ -1,0 +1,76 @@
+MATCHA SOUS: POLICIES TO PASTE INTO SHOPIFY
+Go to Settings > Policies. Paste each block into the matching box, then Save.
+Do not paste the lines with === or the box names.
+
+============================================================
+BOX: Return and refund policy
+============================================================
+You can cancel your order any time before it ships, for a full refund. Write to care@matchasous.com and we will cancel it.
+
+Once a unit has shipped, we do not accept returns, exchanges or refunds for change of mind.
+
+If your unit arrives damaged, write to care@matchasous.com and we will make it right.
+
+If it arrives faulty or fails, see our one-year limited warranty for what is covered and how to claim: https://matchasous.com/pages/limited-warranty
+
+Matcha Sous is sold by Presso Inc., 1733 Monrovia Ave., Suite Y, Costa Mesa, CA 92627. To get this policy by email, write to care@matchasous.com.
+
+============================================================
+BOX: Shipping policy
+============================================================
+We ship within the United States only, for a flat $10 per order.
+
+Orders ship within 1 to 2 business days. If yours will take longer, we will email you with a new date, and you can cancel for a full refund instead of waiting.
+
+If your order arrives damaged, write to care@matchasous.com and we will make it right.
+
+============================================================
+BOX: Terms of service
+============================================================
+Matcha Sous is sold by Presso Inc., 1733 Monrovia Ave., Suite Y, Costa Mesa, CA 92627. In these terms, "we", "us" and "our" mean Presso Inc.
+
+By placing an order with Matcha Sous, you agree to these terms. If something here ever conflicts with a specific promise made to you in writing by care@matchasous.com, that promise controls.
+
+ORDERS AND PAYMENT
+
+Orders ship within 1 to 2 business days. If yours will take longer, we'll email you with a new date, and you can cancel for a full refund instead of waiting.
+
+Payment is collected when your order is placed, not when it ships. We accept the payment methods shown at checkout.
+
+Prices are in US dollars and don't include any sales tax that may apply. We can correct an obvious pricing error before your order ships; if that happens, we'll contact you before charging anything different from what you agreed to.
+
+CANCELLATION
+
+You can cancel your order any time before it ships, for a full refund, no reason required. Write to care@matchasous.com and we'll cancel it.
+
+SHIPPING
+
+We currently ship within the United States only, for a flat $10 per order. Ownership and risk of loss pass to you once your order is handed to the carrier; if it arrives damaged, write to us and we'll make it right.
+
+RETURNS AND THE WARRANTY
+
+Once a unit has shipped, we don't accept returns for change of mind. Cancel before then if you're unsure, using the option above.
+
+If your unit arrives faulty, or a defect in materials or workmanship appears within a year of purchase, that's covered by the one-year limited warranty, not by a separate return window. Read that page for exactly what's covered, what isn't, and how to make a claim.
+
+PRODUCT INFORMATION
+
+We try to describe Matcha Sous accurately, including colors and finishes, which can render slightly differently depending on your screen. If a listing is ever materially wrong, tell us and we'll fix it and make it right for anyone affected.
+
+THE LEGAL FINE PRINT
+
+To the extent the law allows, our liability arising from a purchase is limited to the amount you paid. We're not liable for indirect or consequential damages arising from your order. Nothing here limits liability where the law doesn't allow it to be limited, including for personal injury, and this section does not change the limited warranty.
+
+The Matcha Sous name, logo and site content belong to us or our licensors; buying a unit doesn't grant you rights to any of it beyond using the product itself.
+
+We may update these terms from time to time; the version in effect on the date you place an order is the one that applies to it.
+
+Questions about an order? Write to care@matchasous.com.
+
+============================================================
+BOX: Contact information
+============================================================
+Trade name: Matcha Sous
+Sold by: Presso Inc.
+Email: care@matchasous.com
+Address: 1733 Monrovia Ave., Suite Y, Costa Mesa, CA 92627, United States

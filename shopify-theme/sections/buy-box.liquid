@@ -61,6 +61,7 @@
       {%- endif -%}
 
       {%- if section.settings.paynote != blank -%}<p class="paynote">{{ section.settings.paynote }} <a href="/pages/terms-of-sale">Terms of sale</a></p>{%- endif -%}
+      {% render 'seller-line' %}
 
       {%- assign feature_blocks = section.blocks | where: "type", "item" -%}
       {%- if feature_blocks.size > 0 -%}
