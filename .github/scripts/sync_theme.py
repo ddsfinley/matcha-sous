@@ -89,7 +89,9 @@ def wholesale(s):
                  ('name="Message"', 'name="contact[body]"')):
         form = once(form, a, b)
     form = once(form, 'Submitting opens a pre-filled email from your mail app. Nothing is stored on this site.',
-                'We only use these details to answer your enquiry.')
+                'We use these details to answer your enquiry. See our <a href="/pages/privacy-policy">privacy policy</a>.')
+    form = once(form, 'type="email" autocomplete="email" required>', 'type="email" autocomplete="email" required value="{{ form.email | escape }}"{% if form.errors contains \'email\' %} aria-invalid="true" aria-describedby="ws-status"{% endif %}>')
+    form = once(form, '</textarea>', '{{ form.body | escape }}</textarea>')
     form = ("{% form 'contact', id: 'wsform' %}<div class=\"form formcard\">\n"
             "          {%- if form.posted_successfully? -%}<p id=\"ws-status\" role=\"status\" tabindex=\"-1\"><b>Thank you.</b> Your enquiry is on its way. We reply within one business day.</p>{%- endif -%}\n"
             "          {%- if form.errors -%}<div id=\"ws-status\" role=\"alert\" tabindex=\"-1\"><b>Your enquiry was not sent.</b> {{ form.errors | default_errors }}</div>{%- endif -%}\n"

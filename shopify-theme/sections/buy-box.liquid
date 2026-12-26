@@ -60,7 +60,7 @@
         <a class="btn btn-primary btn-lg btn-block" href="{{ routes.all_products_collection_url }}">{{ section.settings.cta_label }}</a>
       {%- endif -%}
 
-      {%- if section.settings.paynote != blank -%}<p class="paynote">{{ section.settings.paynote }}</p>{%- endif -%}
+      {%- if section.settings.paynote != blank -%}<p class="paynote">{{ section.settings.paynote }} <a href="/pages/terms-of-sale">Terms of sale</a></p>{%- endif -%}
 
       {%- assign feature_blocks = section.blocks | where: "type", "item" -%}
       {%- if feature_blocks.size > 0 -%}
@@ -116,7 +116,7 @@
     <figure class="stage">
       <span class="media-frame">
         {%- comment -%} Always the looping video, like the static site. Product photos show on the product page. {%- endcomment -%}
-          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="{{ 'cycle-poster-v2.webp' | asset_url }}" width="1080" height="1440" aria-label="A full mixing cycle in the Matcha Sous cup">
+          <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="{{ 'cycle-poster-v2.webp' | asset_url }}" width="1080" height="1440" aria-label="Short clip of matcha mixing in the Matcha Sous cup">
             <source src="{{ 'cycle-1080-v4.webm' | asset_url }}" type="video/webm">
             <source src="{{ 'cycle-1080-v4.mp4' | asset_url }}" type="video/mp4">
           </video>
@@ -143,7 +143,7 @@
     { "type": "text", "id": "warranty_notice", "label": "Warranty notice (blank to hide)", "default": "Includes a One-Year Limited Warranty beginning on purchase.", "info": "Must match the terms on the warranty page exactly - see that page's own README notes before changing the warranty start date." },
     { "type": "url", "id": "warranty_page", "label": "Warranty page link (blank: the Limited Warranty page)" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Buy now" },
-    { "type": "text", "id": "paynote", "label": "Note under the button", "default": "Ships in 1 to 2 business days. Cancel any time before it ships, for a full refund." },
+    { "type": "text", "id": "paynote", "label": "Note under the button", "default": "Ships in 1 to 2 business days. Cancel any time before it ships for a full refund. No returns for change of mind after it ships." },
     { "type": "text", "id": "box_heading", "label": "“What's included” heading", "default": "What's included" },
     { "type": "text", "id": "assure_1", "label": "Assurance 1", "default": "$10 flat US shipping" },
     { "type": "text", "id": "assure_2", "label": "Assurance 2", "default": "One-year limited warranty" },

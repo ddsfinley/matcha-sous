@@ -54,3 +54,11 @@
 .a11y-contrast body{font-weight:400}
 .a11y-contrast main :is(p,li,span,dd,dt,summary,label,small){opacity:1}
 .a11y-contrast footer,.a11y-contrast footer *{color:#fff;opacity:1}
+
+/* room for the fixed accessibility button, so it never covers the Prop 65
+   warning at the end of the page or a focused footer link */
+html{scroll-padding-bottom:80px}
+footer{padding-bottom:88px}
+/* returns notice: must be easy to read before buying */
+.paynote{font-size:1rem;color:var(--aub-ink)}
+.paynote a{text-decoration:underline;text-underline-offset:2px}

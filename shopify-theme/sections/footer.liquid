@@ -13,7 +13,7 @@
         {%- if section.settings.custom_menu != blank and section.settings.custom_menu.links.size > 0 -%}
           {%- for link in section.settings.custom_menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
         {%- else -%}
-          <a href="/#order">Shop</a><a href="/pages/how-it-works">How it works</a><a href="/pages/our-story">Our story</a><a href="/pages/faq">FAQ</a><a href="/pages/where-to-buy">Where to buy</a><a href="/pages/wholesale">Wholesale</a><a href="/pages/limited-warranty">Limited Warranty</a><a href="/pages/terms-of-sale">Terms of sale</a><a href="/pages/privacy-policy">Privacy</a><a href="/pages/accessibility">Accessibility</a>
+          <a href="/#order">Shop</a><a href="/pages/how-it-works">How it works</a><a href="/pages/our-story">Our story</a><a href="/pages/faq">FAQ</a><a href="/pages/where-to-buy">Where to buy</a><a href="/pages/wholesale">Wholesale</a><a href="/pages/limited-warranty">Limited Warranty</a><a href="/pages/terms-of-sale">Terms of sale</a><a href="/pages/privacy-policy">Privacy</a><a href="/pages/data-sharing-opt-out">Your Privacy Choices</a><a href="/pages/accessibility">Accessibility</a>
         {%- endif -%}
         {%- if section.settings.email != blank -%}
           <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>

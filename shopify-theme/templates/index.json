@@ -94,7 +94,13 @@
         "i6": {
           "type": "item",
           "settings": {
-            "item": "Cordless, USB-C charging"
+            "item": "Cordless, USB-C rechargeable (unplug before use)"
+          }
+        },
+        "i7": {
+          "type": "item",
+          "settings": {
+            "item": "Hand-wash only, not dishwasher safe"
           }
         },
         "b1": {
@@ -135,6 +141,7 @@
         "i4",
         "i5",
         "i6",
+        "i7",
         "b1",
         "b2",
         "b3",
