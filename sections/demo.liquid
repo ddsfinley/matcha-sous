@@ -1,4 +1,4 @@
-<section id="steps" class="bg-paper" aria-label="{{ section.settings.heading | strip_html }}">
+<section id="steps" class="bg-paper" aria-label="{{ section.settings.heading | strip_html | escape }}">
   <div class="wrap">
     <div class="head head--idx"><div class="head-body">
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -9,9 +9,9 @@
         <figure class="demo-step" {{ block.shopify_attributes }}>
           <span class="media-frame">
             {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | default: block.settings.title }}" width="900" height="1125" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | default: block.settings.title | escape }}" width="900" height="1125" loading="lazy">
             {%- else -%}
-              <img src="{{ block.settings.fallback | default: 'photo-lines.webp' | asset_url }}" alt="{{ block.settings.title }}" width="900" height="1125" loading="lazy">
+              <img src="{{ block.settings.fallback | default: 'photo-lines.webp' | asset_url }}" alt="{{ block.settings.title | escape }}" width="900" height="1125" loading="lazy">
             {%- endif -%}
           </span>
           <figcaption><b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b><span><strong>{{ block.settings.title }}</strong>{{ block.settings.text }}</span></figcaption>

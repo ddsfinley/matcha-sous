@@ -23,9 +23,9 @@
           <figure {{ block.shopify_attributes }}>
             <span class="media-frame">
               {%- if block.settings.image != blank -%}
-                <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | default: block.settings.caption }}" width="1200" height="675" loading="lazy">
+                <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | default: block.settings.caption | escape }}" width="1200" height="675" loading="lazy">
               {%- else -%}
-                <img src="{{ block.settings.fallback | asset_url }}" alt="{{ block.settings.caption }}" width="1200" height="675" loading="lazy">
+                <img src="{{ block.settings.fallback | asset_url }}" alt="{{ block.settings.caption | escape }}" width="1200" height="675" loading="lazy">
               {%- endif -%}
             </span>
             <figcaption>{{ block.settings.caption }}</figcaption>

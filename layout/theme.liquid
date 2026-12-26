@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
   {%- endif -%}
 
-  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' | escape }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
   {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
 
   {{ content_for_header }}
@@ -65,8 +65,8 @@
       var pauseIcon = btn.querySelector('.ic-pause'), playIcon = btn.querySelector('.ic-play');
       var sync = function () {
         var playing = !vid.paused;
-        pauseIcon.hidden = !playing;
-        playIcon.hidden = playing;
+        pauseIcon.toggleAttribute('hidden', !playing);
+        playIcon.toggleAttribute('hidden', playing);
         btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
       };
       btn.addEventListener('click', function () {
