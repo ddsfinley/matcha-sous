@@ -118,9 +118,7 @@
 
     <figure class="stage">
       <span class="media-frame">
-        {%- if p != blank and p.featured_image -%}
-          <img src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="750" height="1000" loading="lazy">
-        {%- else -%}
+        {%- comment -%} Always the looping video, like the static site. Product photos show on the product page. {%- endcomment -%}
           <video class="loopvid" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="{{ 'cycle-poster-v2.webp' | asset_url }}" width="1080" height="1440" aria-label="A full mixing cycle in the Matcha Sous cup">
             <source src="{{ 'cycle-1080-v4.webm' | asset_url }}" type="video/webm">
             <source src="{{ 'cycle-1080-v4.mp4' | asset_url }}" type="video/mp4">
@@ -129,7 +127,6 @@
             <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
           </button>
-        {%- endif -%}
       </span>
       <span class="buy-thumb"><img src="{{ 'photo-case.webp' | asset_url }}" alt="The Matcha Sous presentation case" width="1320" height="667" loading="lazy"></span>
     </figure>
