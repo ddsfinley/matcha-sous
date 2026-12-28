@@ -79,7 +79,7 @@
         var playing = !vid.paused;
         pauseIcon.toggleAttribute('hidden', !playing);
         playIcon.toggleAttribute('hidden', playing);
-        btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (btn.dataset.video || 'video'));
       };
       btn.addEventListener('click', function () {
         if (vid.paused) { vid.play().catch(function () {}); } else { vid.pause(); }

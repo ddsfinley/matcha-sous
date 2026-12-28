@@ -147,9 +147,9 @@ button.textlink:hover{border-color:var(--copper)}
    desktop band anyway. */
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    linear-gradient(90deg,rgba(20,14,27,.97) 0%,rgba(20,14,27,.9) 22%,rgba(20,14,27,.66) 40%,rgba(20,14,27,.24) 62%,rgba(20,14,27,0) 82%),
+    linear-gradient(90deg,rgba(20,14,27,.97) 0%,rgba(20,14,27,.9) 22%,rgba(20,14,27,.76) 40%,rgba(20,14,27,.5) 62%,rgba(20,14,27,0) 86%),
     linear-gradient(270deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,0) 14%),
-    linear-gradient(180deg,rgba(20,14,27,.42) 0%,rgba(20,14,27,0) 26%),
+    linear-gradient(180deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,.3) 26%,rgba(20,14,27,0) 46%),
     linear-gradient(0deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,0) 22%)}
 .hero .wrap{position:relative;z-index:2;padding-top:clamp(44px,7vh,84px);padding-bottom:clamp(48px,8vh,96px)}
 .hero-inner{text-align:left;max-width:var(--w);width:100%}

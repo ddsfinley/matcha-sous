@@ -135,7 +135,7 @@
     <!-- WCAG 2.2.2: this video autoplays and loops indefinitely, so a way to
          stop it has to exist somewhere on the page regardless of duration.
          Wired up by the vid-toggle script at the bottom of this file. -->
-    <button class="vid-toggle" type="button" aria-label="Pause video">
+    <button class="vid-toggle" type="button" data-video="background video" aria-label="Pause background video">
       <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
     </button>
@@ -316,7 +316,7 @@
             <source src="assets/vid/cycle-1080-v4.webm" type="video/webm">
             <source src="assets/vid/cycle-1080-v4.mp4" type="video/mp4">
           </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
+          <button class="vid-toggle" type="button" data-video="mixing video" aria-label="Pause mixing video">
             <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
           </button>
@@ -413,7 +413,7 @@ document.querySelectorAll('.vid-toggle').forEach(function(btn){
     var playing = !vid.paused;
     pauseIcon.toggleAttribute('hidden', !playing);
     playIcon.toggleAttribute('hidden', playing);
-    btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (btn.dataset.video || 'video'));
   };
   btn.addEventListener('click', function(){
     if (vid.paused) { vid.play().catch(function(){}); } else { vid.pause(); }
