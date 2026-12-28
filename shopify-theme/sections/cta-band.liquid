@@ -6,7 +6,7 @@
     {%- if section.settings.heading != blank -%}<h2 class="display">{{ section.settings.heading }}</h2>{%- endif -%}
     {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
     <div class="cta" style="justify-content:center">
-      <a class="btn btn-gold btn-lg" href="{% if p != blank %}{{ p.url }}{% else %}#order{% endif %}">{{ section.settings.cta_label }}</a>
+      <a class="btn btn-gold btn-lg" href="{% if p != blank %}{{ p.url }}{% else %}/#order{% endif %}">{{ section.settings.cta_label }}</a>
       {%- if section.settings.secondary_label != blank -%}
         <a class="btn btn-outline btn-lg" href="{{ section.settings.secondary_url | default: '/pages/how-it-works' }}">{{ section.settings.secondary_label }}</a>
       {%- endif -%}
