@@ -16,8 +16,7 @@ ground, aubergine anchors, copper accents, Poiret One + Jost.
 ## First-run checklist
 
 1. **Store name** — Settings → General → "Matcha Sous".
-2. **Product** — "Matcha Sous", price $149, compare-at price $159 (shown
-   crossed out, founder decision), photos with alt text, stock. The
+2. **Product** — "Matcha Sous", price $125, no compare-at price, photos with alt text, stock. The
    buy box uses the first product automatically.
 3. **Pages** — create nine blank pages with exactly these titles. Their text
    comes from the theme, so leave the content empty: How it works, Our story,
