@@ -1,5 +1,10 @@
 name: Weekly WordPress Blog Post
-on: [workflow_dispatch, push]
+# Manual only. This used to run on every push to this repo, sending the
+# bristol-dental.com WordPress login each time.
+on: workflow_dispatch
+
+permissions:
+  contents: read
 
 jobs:
   post-to-wordpress:

@@ -1,0 +1,11 @@
+<section aria-label="Shop">
+  <div class="wrap">
+    <div class="head head--idx"><div class="head-body"><h1 class="display">Shop</h1></div></div>
+    <div class="jhome">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}"><h2>{{ collection.title | escape }}</h2></a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}{ "name": "Collections list" }{% endschema %}

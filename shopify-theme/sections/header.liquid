@@ -1,0 +1,45 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="Matcha Sous, home">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 250 }}" alt="Matcha Sous" width="125" height="44">
+      {%- else -%}
+        <img src="{{ 'wordmark-ink.png' | asset_url }}" alt="Matcha Sous" width="125" height="44">
+      {%- endif -%}
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {%- if section.settings.custom_menu != blank and section.settings.custom_menu.links.size > 0 -%}
+      {%- for link in section.settings.custom_menu.links -%}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endfor -%}
+    {%- else -%}
+      <a href="/#order">Shop</a>
+      <a href="/pages/how-it-works"{% if page.handle == 'how-it-works' %} aria-current="page"{% endif %}>How it works</a>
+      <a href="/pages/our-story"{% if page.handle == 'our-story' %} aria-current="page"{% endif %}>Our story</a>
+      <a href="/pages/faq"{% if page.handle == 'faq' %} aria-current="page"{% endif %}>FAQ</a>
+    {%- endif -%}
+      <a class="buy" href="{{ section.settings.buy_url | default: '/#order' }}">{{ section.settings.buy_label }}</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Sections">
+  {%- if section.settings.custom_menu != blank and section.settings.custom_menu.links.size > 0 -%}
+      {%- for link in section.settings.custom_menu.links -%}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endfor -%}
+    {%- else -%}
+      <a href="/#order">Shop</a>
+      <a href="/pages/how-it-works"{% if page.handle == 'how-it-works' %} aria-current="page"{% endif %}>How it works</a>
+      <a href="/pages/our-story"{% if page.handle == 'our-story' %} aria-current="page"{% endif %}>Our story</a>
+      <a href="/pages/faq"{% if page.handle == 'faq' %} aria-current="page"{% endif %}>FAQ</a>
+    {%- endif -%}
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Wordmark (dark, for light background)" },
+    { "type": "link_list", "id": "custom_menu", "label": "Menu (blank: Shop, How it works, Our story, FAQ)" },
+    { "type": "url", "id": "buy_url", "label": "Buy button link (blank: the buy box on the homepage)" },
+    { "type": "text", "id": "buy_label", "label": "Buy button label", "default": "Buy now" }
+  ]
+}
+{% endschema %}

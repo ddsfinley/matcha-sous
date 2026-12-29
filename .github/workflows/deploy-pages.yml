@@ -1,0 +1,68 @@
+name: Deploy storefront to GitHub Pages
+
+on:
+  # Pages is confirmed enabled on this repo (public, has_pages: true) - this
+  # is manual-only by choice at this point, not because Pages is unavailable.
+  # Trigger from the Actions tab, or add a `push` trigger to deploy on every
+  # commit once the site is further along.
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to publish. 'placeholder' keeps the site hidden behind a noindex coming-soon page; choose 'site' to publish the real site again."
+        type: choice
+        options:
+          - placeholder
+          - site
+        default: placeholder
+
+permissions:
+  contents: read
+
+# Allow one concurrent deployment; don't cancel an in-progress production deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # Deploys /site as the Pages root, not the repo root. The repo root
+      # carries an older, unrelated build of this site (its own index.html,
+      # checkout.html, etc.) - uploading "." would make the bare Pages URL
+      # serve that stale version instead of the one actively maintained in
+      # /site. This way the plain https://<user>.github.io/<repo>/ URL is
+      # the real site, no /site/ suffix needed.
+      # Publish only the public site. README.md (internal business and legal
+      # notes), proposals/ (old design drafts) and tools/ (audit scripts)
+      # live in /site for convenience but must never be served. HTML
+      # comments are stripped from the published copy for the same reason:
+      # the source carries internal reasoning (pricing, disputes, Prop 65)
+      # that view-source would otherwise expose. Source files are untouched.
+      - name: Build public copy
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python3 .github/scripts/build_public.py "./$TARGET" ./_public
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: "./_public"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job can publish; the build above can only read the code.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

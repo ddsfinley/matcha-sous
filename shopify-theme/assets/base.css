@@ -1,0 +1,744 @@
+/* ============================================================
+   MATCHA SOUS — bone & aubergine system
+   Bright warm ground; the wordmark's deep aubergine carries the
+   type; --plum (one step up) carries every dark SURFACE - buttons,
+   announce bar, CTA band, footer, showcase band - while --aub and
+   --aub-deep stay as TEXT colours and as the button hover/pressed
+   state; copper appears only at small
+   scale (eyebrows, links, rules, markers). Poiret One (the
+   wordmark's voice) + Jost, self-hosted. No framework.
+   ============================================================ */
+/* Poiret One carries the statements — it is the closest free face to the
+   wordmark's SOUS: high-contrast geometric sans, circular bowls, thin joins.
+   The 400–700 range points at one file on purpose, so a `font-weight:600`
+   rule matches it instead of synthesising a faux bold. */
+/* Cormorant italic is kept for pull quotes only — Poiret has no italic. */
+
+:root{
+  --bone-page:#f6f4f0; --paper:#fcfbf8; --bone-deep:#efece7;
+  --aub:#1a1322; --aub-deep:#140e1b; --aub-ink:#251d30; --plum:#2b2138;
+  --bone:#ede4d8; --bone-bright:#f6f0e5;
+  --copper:#b0714f; --copper-deep:#96593a; --copper-soft:#d9b49e; --copper-bright:#cf9268;
+  --stone:#635c56; --mat:#eeeae3;
+  --line:rgba(26,19,34,.14); --line-soft:rgba(26,19,34,.07);
+  --disp:'Poiret One','Cormorant Garamond',Georgia,serif; --util:Jost,system-ui,sans-serif;
+  --quote:'Cormorant Garamond',Georgia,serif;
+  --radius:4px; --radius-lg:10px; --w:1240px; --announce-h:34px;
+  --shadow-sm:0 1px 2px rgba(26,19,34,.06),0 2px 8px rgba(26,19,34,.05);
+  --shadow-md:0 10px 30px rgba(26,19,34,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bone-page);color:var(--aub-ink);font-family:var(--util);font-weight:300;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--plum);color:var(--bone)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+/* WCAG 2.4.1 Bypass Blocks. Off-screen until Tab reaches it, then snaps into
+   view above the announce bar (z-index above its 50) so a keyboard user can
+   jump straight to <main id="main"> instead of tabbing through the full nav
+   on every single page load. */
+.skip-link{position:absolute;top:-100px;left:12px;z-index:100;background:var(--plum);color:var(--bone);padding:12px 22px;border-radius:var(--radius);font-size:.8rem;letter-spacing:.08em;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+/* text for screen readers only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* WCAG 2.2.2 Pause, Stop, Hide. Both .loopvid instances autoplay and loop
+   indefinitely, which requires a way to stop them regardless of duration.
+   A real <button>, opaque enough to hold 3:1 over any video frame -
+   see the toggle wiring script at the bottom of index.html. */
+.vid-toggle{position:absolute;bottom:14px;right:14px;z-index:2;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:none;background:rgba(20,14,27,.8);color:var(--bone-bright);cursor:pointer}
+.vid-toggle[hidden],.vid-toggle svg[hidden]{display:none}
+/* two-tone ring: the video behind it can be any colour */
+.vid-toggle:focus-visible{outline:2px solid var(--bone-bright);outline-offset:2px;box-shadow:0 0 0 6px var(--aub-deep);border-radius:50%}
+.vid-toggle svg{width:16px;height:16px}
+.vid-toggle .ic-play{margin-left:2px}
+.wrap{max-width:var(--w);margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-weight:500;color:var(--aub-deep);line-height:1.1;letter-spacing:-.01em;
+  /* balance evens the lines of a short block, so a heading never drops a
+     single word onto its own line */
+  text-wrap:balance}
+/* pretty only fixes the last line, which is what body copy needs; balance
+   would fight long paragraphs */
+p,li,figcaption,blockquote,.lead,.a,.empty{text-wrap:pretty}
+/* Poiret is a wide, airy face — it wants no negative tracking. */
+.display{font-family:var(--disp);letter-spacing:0}
+h1.display{font-size:clamp(2.5rem,5.4vw,4.4rem)}
+h2.display{font-size:clamp(1.9rem,3.9vw,3rem)}
+/* Copper, upright — the wordmark sets SOUS upright, and Poiret has no italic. */
+h1 em,h2 em{font-style:normal;color:var(--copper)}
+/* Poiret sets its own rhythm; the base −.01em was tuned for a serif. */
+.mood-line,.moment .mnum,.moment h3,.jhome h2,.jhome h3,.split-item b,.split-item h2,.split-item h3,
+.feature h3,.step .num,.step h3,.buybox h1,.buybox h2,.price b,.article h2,.jlist .jrow h2,
+.demo-step figcaption b,.demo-step figcaption strong,.preset .pvol,.preset h3,
+.use b{letter-spacing:0}
+/* Poiret is a light cut, so the display face carries a hairline stroke to
+   give it the wordmark's presence. Ceiling is ~.017em — past that the
+   thick/thin contrast flattens and it stops reading as the mark's face.
+   Light type on photography thins optically, so those surfaces take more. */
+.display,.mood-line,.moment .mnum,.moment h3,.jhome h2,.jhome h3,.split-item b,
+.split-item h2,.split-item h3,.feature h3,.step .num,.step h3,.buybox h1,.buybox h2,.price b,.article h2,
+.jlist .jrow h2,.demo-step figcaption b,.demo-step figcaption strong,
+.preset .pvol,.preset h3,.use b{-webkit-text-stroke-width:.013em}
+.mood-line,.cta-band h2{-webkit-text-stroke-width:.016em}
+.eyebrow{font-size:.72rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--copper);display:inline-block;margin-bottom:18px}
+.lead{font-size:clamp(1.02rem,1.5vw,1.25rem);color:var(--stone)}
+.lead b{color:var(--aub-ink);font-weight:400}
+.muted{color:var(--stone)}
+
+/* ---------- announce + header ---------- */
+/* Scrolls away instead of staying pinned, and grows with its text, so enlarged
+   text (WCAG 1.4.4) can never push it over the header. */
+.announce{background:var(--plum);color:var(--bone);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:.72em 1em;min-height:var(--announce-h)}
+.top{position:sticky;top:0;z-index:40;background:rgba(246,244,240,.88);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line-soft)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:74px;padding-block:10px;gap:10px 18px}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand img{height:44px;width:auto}
+.wordmark{font-size:.98rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--aub-ink)}
+.nav{display:flex;gap:clamp(14px,2.2vw,28px);align-items:center}
+.nav a{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:var(--aub-ink);position:relative;padding:6px 0;white-space:nowrap}
+.nav a:not(.buy)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--copper);transition:width .4s var(--ease)}
+.nav a:not(.buy):hover::after,.nav a[aria-current="page"]::after{width:100%}
+.nav .buy{background:var(--plum);color:var(--bone);padding:12px 22px;border-radius:var(--radius);transition:background .3s var(--ease)}
+.nav .buy:hover{background:var(--aub)}
+@media (max-width:820px){.nav a:not(.buy){display:none}.top .wrap{min-height:64px}.brand img{height:38px}}
+.subnav{display:none}
+@media (max-width:820px){
+  .subnav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding:12px 16px;background:var(--paper)}
+  .subnav a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding:4px 0;border-bottom:1px solid transparent}
+  .subnav a[aria-current="page"]{color:var(--aub-ink);border-color:var(--copper)}
+}
+
+/* ---------- buttons ---------- */
+.btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;padding:1.05em 2.2em;border-radius:var(--radius);border:1px solid transparent;transition:all .4s var(--ease);text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--plum);color:var(--bone)}
+.btn-primary:hover{background:var(--aub);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.btn-gold{background:var(--plum);color:var(--bone)}
+.btn-gold:hover{background:var(--aub);color:var(--bone-bright);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--aub-ink);border-color:rgba(26,19,34,.4)}
+.btn-outline:hover{background:var(--plum);color:var(--bone);border-color:var(--aub)}
+.btn-block{display:flex;width:100%}
+.btn-lg{padding:1.2em 2.6em;font-size:.84rem}
+.textlink{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-deep);border-bottom:1px solid currentColor;padding-bottom:2px;transition:all .4s var(--ease)}
+.textlink:hover{border-color:var(--copper)}
+/* .textlink used on a <button> (e.g. "Print this page") needs the browser's
+   own button chrome stripped first, since the class above only styles text. */
+button.textlink{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;font-family:inherit;cursor:pointer}
+button.textlink:hover{border-color:var(--copper)}
+
+/* ---------- hero (full bleed: the type lives inside the photograph) ---------
+   The photograph is graded toward the brand aubergine and the scrims are that
+   same aubergine, so there is no seam between image and page — the reading
+   field is carved out of the picture rather than laid on top of it. */
+.hero{position:relative;overflow:hidden;padding:0;color:var(--bone);
+  background:radial-gradient(120% 130% at 50% -20%,#2b2138 0%,var(--aub) 55%,var(--aub-deep) 100%);
+  min-height:clamp(500px,80vh,760px);display:flex;align-items:flex-start}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img,.hero-media video,video.hero-media{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
+/* One element for every size. `autoplay` overrides `preload="none"`, so a
+   hidden phone-only copy would still be downloaded — cheaper to show the one
+   video everywhere. It is portrait, which suits a phone hero better than the
+   desktop band anyway. */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(20,14,27,.97) 0%,rgba(20,14,27,.9) 22%,rgba(20,14,27,.76) 40%,rgba(20,14,27,.5) 62%,rgba(20,14,27,0) 86%),
+    linear-gradient(270deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,0) 14%),
+    linear-gradient(180deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,.3) 26%,rgba(20,14,27,0) 46%),
+    linear-gradient(0deg,rgba(20,14,27,.5) 0%,rgba(20,14,27,0) 22%)}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(44px,7vh,84px);padding-bottom:clamp(48px,8vh,96px)}
+.hero-inner{text-align:left;max-width:var(--w);width:100%}
+.hero-inner>*{max-width:min(660px,62%)}
+.hero .descriptor{font-size:clamp(.86rem,1.2vw,1rem);letter-spacing:.14em;text-transform:uppercase;color:var(--copper-soft);margin-bottom:16px}
+.hero .eyebrow{color:var(--copper-soft)}
+/* Poiret is a light cut, and light type on a dark ground optically thins
+   further. A hairline stroke restores the wordmark's presence without
+   flattening the thick/thin contrast that makes it the wordmark's face. */
+.hero h1.hero-line{text-align:left;margin:0 0 clamp(14px,2vh,24px);font-size:clamp(2.4rem,4.5vw,4.1rem);font-weight:400;line-height:1.08;letter-spacing:.004em;color:var(--bone-bright);text-shadow:0 2px 30px rgba(20,14,27,.5);-webkit-text-stroke-width:.016em}
+@media (min-width:900px){.hero h1 .l1{white-space:nowrap}}
+.hero h1 em{color:var(--copper-bright)}
+.hero .lead{margin:0 0 30px;font-size:clamp(1.05rem,1.4vw,1.28rem);color:rgba(237,228,216,.82);text-shadow:0 1px 20px rgba(20,14,27,.6)}
+.hero .lead b{color:var(--bone-bright)}
+/* When no lead sits between them, the h1's bottom margin alone leaves the
+   button cramped. Adjacent-sibling so this self-heals if a lead returns. */
+.hero h1.hero-line + .cta{margin-top:clamp(12px,2.4vh,26px)}
+.cta-band .lead:first-child{margin-top:0}
+.hero .cta{justify-content:flex-start}
+@media (max-width:760px){
+  /* Portrait art direction: type on the calm top third, vortex below it. */
+  .hero{min-height:clamp(560px,86vh,820px);align-items:flex-start}
+  .hero-media img{object-position:50% 62%}
+  .hero::before{background:
+    linear-gradient(180deg,var(--aub-deep) 0%,rgba(20,14,27,.93) 30%,rgba(20,14,27,.6) 48%,rgba(20,14,27,.2) 66%,rgba(20,14,27,.35) 100%)}
+  .hero-inner>*{max-width:none}
+  /* Break as "Behind every / great matcha / is a Sous." — the measure sets
+     the rag, so the statement can stay large. */
+  .hero h1.hero-line{font-size:clamp(2.4rem,10.6vw,3.8rem);max-width:6em}
+}
+.hero .btn-gold{background:var(--bone);color:var(--aub-deep)}
+.hero .btn-gold:hover{background:var(--bone-bright);color:var(--aub-deep)}
+.hero .btn-outline{color:var(--bone);border-color:rgba(237,228,216,.45)}
+.hero .btn-outline:hover{background:var(--bone);color:var(--aub-deep);border-color:var(--bone)}
+
+/* ---------- mood band ---------- */
+.mood{position:relative;overflow:hidden;padding-block:0}
+.mood img{width:100%;height:clamp(380px,56vh,560px);object-fit:cover}
+.mood::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,27,.52),rgba(20,14,27,.32) 45%,rgba(20,14,27,.58))}
+.mood .mood-inner{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding-inline:24px}
+.mood-line{font-family:var(--disp);font-weight:500;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.3;color:var(--bone-bright);max-width:24ch}
+.mood-line em{font-style:normal;color:var(--copper-soft)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stage{position:relative}
+.media-frame{display:block;position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--mat);box-shadow:var(--shadow-md)}
+.media-frame img{width:100%}
+/* height:auto matters here. The global img rule sets it for images, but there
+   is no equivalent for video, so a <video width=1080 height=1440> keeps the
+   literal 1440px height once width is overridden. Inside .showcase the frame
+   carried an aspect-ratio and hid it; in .stage it does not. */
+.media-frame video{width:100%;height:auto;display:block}
+.media-tag{position:absolute;bottom:14px;left:14px;background:rgba(26,19,34,.85);color:var(--bone);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.badge{position:absolute;z-index:3;bottom:7%;left:-3%;background:#fff;border:1px solid var(--line-soft);color:var(--aub-deep);border-radius:var(--radius-lg);padding:14px 18px;box-shadow:0 30px 70px rgba(26,19,34,.2);display:flex;align-items:center;gap:12px}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(176,113,79,.18);flex:none}
+.badge small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.badge b{font-weight:400;font-size:.9rem}
+
+
+/* ---------- moments (editorial triptych) ---------- */
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,32px)}
+.moment{border:1px solid var(--line-soft);border-radius:var(--radius-lg);padding:clamp(28px,3.4vw,44px);min-height:280px;display:flex;flex-direction:column;background:var(--paper)}
+.moment .mnum{font-family:var(--disp);font-weight:500;font-size:clamp(2.1rem,3.2vw,2.9rem);color:var(--aub);line-height:1}
+.moment h3{font-family:var(--disp);font-size:1.35rem;margin:auto 0 8px;padding-top:34px}
+.moment p{font-size:.95rem;color:var(--stone)}
+.moment.dusk{background:var(--plum);border-color:transparent}
+.moment.dusk .mnum,.moment.dusk h3{color:var(--bone-bright)}
+.moment.dusk p{color:rgba(237,228,216,.7)}
+@media (max-width:900px){.moments{grid-template-columns:1fr}.moment{min-height:0}.moment h3{padding-top:20px}}
+
+/* ---------- light mood variant ---------- */
+.mood--light::after{background:linear-gradient(180deg,rgba(246,244,240,.38),rgba(246,244,240,.08) 45%,rgba(246,244,240,.42))}
+.mood--light .mood-line{color:var(--aub-deep)}
+.mood--light .mood-line em{color:var(--copper-deep)}
+
+/* ---------- manifesto: 4-up numbered ---------- */
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.steps.four .step::after{display:none}
+@media (max-width:1000px){.steps.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps.four{grid-template-columns:1fr}}
+
+/* ---------- journal strip (home) ---------- */
+.jhome{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,32px)}
+.jhome a{display:block;padding:28px 26px;border:1px solid var(--line-soft);border-radius:var(--radius-lg);background:var(--paper);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.jhome a:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.jhome h2,.jhome h3{font-family:var(--disp);font-size:1.3rem;margin-bottom:8px}
+.jhome p{font-size:.9rem;color:var(--stone)}
+.jhome .go{display:inline-block;margin-top:14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-deep)}
+@media (max-width:900px){.jhome{grid-template-columns:1fr}}
+
+/* ---------- trust bar ---------- */
+.trust{background:var(--paper);border-bottom:1px solid var(--line-soft)}
+.trust .row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,4.5vw,60px);padding-block:24px}
+.trust .item{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.trust .item svg{width:18px;height:18px;color:var(--copper)}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(56px,9vh,120px)}
+section.tight{padding-block:clamp(40px,6vh,80px)}
+.bg-paper{background:var(--paper)}
+.bg-deep{background:var(--plum);color:var(--bone)}
+/* Plum band for the showcase: --aub is the wordmark's own aubergine, one step
+   up from --aub-deep so it reads as colour rather than black. Used to throw
+   the video and the cut-out cup forward. */
+/* One step lighter than --aub so the images' sunlit grounds do not jump so
+   hard against it. Not a new colour: #2b2138 is already the top stop of
+   the hero's radial gradient. */
+.bg-plum{background:var(--plum);color:var(--bone)}
+.bg-plum .showcase figcaption{color:rgba(237,228,216,.62)}
+.bg-deep h1,.bg-deep h2,.bg-deep h3{color:var(--bone-bright)}
+.bg-deep .lead,.bg-deep .muted{color:rgba(237,228,216,.68)}
+.bg-deep .eyebrow{color:var(--copper-soft)}
+/* ---------- editorial section heads ---------- */
+.head{max-width:640px;margin-bottom:clamp(34px,5vh,58px);position:relative}
+.head.center{margin-inline:auto;text-align:center}
+.head p{margin-top:16px}
+/* numbered, rule-topped heads: the page's signature device */
+/* 22px was tuned for a rule sitting above an eyebrow. With the eyebrows gone the
+   hairline butts straight into a 64px heading, so the gap carries the space the
+   eyebrow used to occupy. */
+.head--idx{max-width:none;border-top:1px solid var(--line);padding-top:clamp(28px,3.4vw,44px)}
+/* The 44ch was sized for the lead, but it also caged the much larger
+   heading, forcing two- and three-word heads to wrap and strand a single
+   word. Heading and lead now carry their own measures. */
+.head--idx .head-body{max-width:none}
+.head--idx .head-body>.lead{max-width:44ch}
+.head--idx h2.display{max-width:19ch}
+.head--idx h2.display{font-size:clamp(2.05rem,5vw,4rem);letter-spacing:0}
+.head--idx .lead{margin-top:14px}
+.split-body{display:grid;gap:clamp(22px,3vh,36px)}
+.split-item{display:grid;grid-template-columns:auto 1fr;gap:0 20px;border-bottom:1px solid var(--line-soft);padding-bottom:clamp(18px,2.4vh,26px)}
+.split-item:last-child{border-bottom:0;padding-bottom:0}
+.split-item b{font-family:var(--disp);font-weight:500;font-size:1.9rem;color:var(--aub);line-height:.9}
+.split-item h2,.split-item h3{font-family:var(--disp);font-size:1.35rem;margin-bottom:6px}
+.split-item p{font-size:.95rem;color:var(--stone)}
+
+/* feature cards */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,32px)}
+.feature{padding:34px 28px;background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius-lg);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(176,113,79,.35)}
+.feature svg{width:44px;height:44px;color:var(--aub);margin-bottom:18px}
+.feature h3{font-family:var(--disp);font-size:1.35rem;margin-bottom:10px}
+.feature p{font-size:.92rem;color:var(--stone)}
+@media (max-width:1100px){.features{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.features{grid-template-columns:1fr}}
+
+/* ship window. Commented out in index.html until a real month exists; the rule
+   ships now so that turning the line on is a one-step edit rather than two. It
+   sits directly under the buy button and is deliberately the only copper line
+   in the buy box, because "when does it arrive" is the last question a preorder
+   buyer asks before they close the tab. */
+.shipwindow{margin-top:14px;text-align:center;font-size:.86rem;color:var(--copper-deep)}
+.shipwindow b{font-weight:400;color:var(--aub-ink)}
+
+/* California Proposition 65 -------------------------------------------
+   27 CCR 25603. The yellow is the regulation's, not the brand's: the symbol
+   has to be a black exclamation mark in a yellow equilateral triangle with a
+   bold black outline, placed left of the text at a height no smaller than the
+   word WARNING. Do not restyle it into the palette and do not shrink it below
+   1em. The block sits inside .buybox on purpose - for internet sales the
+   warning must reach the buyer before the purchase completes without them
+   seeking it out (27 CCR 25602(b)), so it cannot live in the footer or behind
+   a disclosure toggle.                                                     */
+.p65{display:flex;gap:9px;align-items:flex-start;margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:.74rem;line-height:1.6;color:var(--stone)}
+.p65-mark{flex:none;width:1.31em;height:1.2em;margin-top:.06em}
+.p65 b{font-weight:600;letter-spacing:.04em;color:var(--aub-ink)}
+.p65 a{color:var(--stone);text-decoration:underline;text-underline-offset:2px}
+.p65 a:hover{color:var(--aub-ink)}
+/* The buy-box copy above is the FULL warning, at the very bottom of the page
+   (inside <footer>, after .fine). 27 CCR 25602(b) treats a website warning as
+   a distinct requirement from the on-product one - it is not satisfied by
+   relocating it somewhere the buyer has to go looking. The regulation's own
+   safe harbor for this is method (2): a link on the product display page,
+   clearly marked with the word WARNING, pointing to the full text. That is
+   what .p65-link is - it stays in the buy box, right by the button, so the
+   requirement is met at the point of decision even though the paragraph
+   itself now lives at the bottom of the document. Do not delete this link
+   thinking the footer copy alone covers it: it does not. */
+.p65-link{display:flex;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.p65-link a{display:flex;gap:8px;align-items:center;font-size:.72rem;letter-spacing:.03em;color:var(--stone);text-decoration:underline;text-underline-offset:2px}
+.p65-link a:hover{color:var(--aub-ink)}
+.p65-link .p65-mark{flex:none;width:1.2em;height:1.1em}
+/* Full warning as it sits at the bottom of <footer>, on the plum surface. */
+.p65-full{display:flex;gap:9px;align-items:flex-start;max-width:64ch;margin:26px auto 0;padding-top:20px;border-top:1px solid rgba(237,228,216,.16);font-size:.72rem;line-height:1.65;color:rgba(237,228,216,.68)}
+.p65-full .p65-mark{flex:none;width:1.31em;height:1.2em;margin-top:.06em}
+.p65-full b{font-weight:500;color:var(--bone-bright)}
+.p65-full a{color:rgba(237,228,216,.68);text-decoration:underline;text-underline-offset:2px}
+.p65-full a:hover{color:var(--bone-bright)}
+
+/* box marks -----------------------------------------------------------
+   The four icons printed down the side panel of the box, redrawn as line
+   art on plum. No cards, no borders, no body copy: on the box these are
+   four marks in a column with nothing explaining them, and the whole point
+   of putting them here is that the packaging and the page agree. Labels
+   carry a hard <br> because the box breaks them the same way.            */
+.marks{padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3.4vw,52px);list-style:none;text-align:center}
+.mark svg{display:block;margin:0 auto 20px;width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);color:var(--bone-bright);opacity:.9}
+.mark span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.85;color:rgba(237,228,216,.72)}
+@media (max-width:720px){.marks{grid-template-columns:repeat(2,1fr);gap:36px 20px}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,30px)}
+.gallery figure{display:flex;flex-direction:column;margin:0}
+.gallery .media-frame{display:block;aspect-ratio:4/3}
+.gallery .media-frame img,.gallery .media-frame video{width:100%;height:100%;object-fit:cover;display:block}
+/* Fig. 02 (the portrait video) takes a tall frame spanning both rows and
+   fills it edge to edge; its height is driven by the two stacked photos, so
+   Fig. 03 still sits directly beneath Fig. 01 with no extra gap */
+.gallery figure:nth-child(2){grid-row:span 2}
+.gallery figure:nth-child(2) .media-frame{aspect-ratio:auto;flex:1;min-height:0}
+.gallery figure:nth-child(2) .media-frame video{width:100%;height:100%;object-fit:cover}
+.gallery figure{margin:0}
+.gallery figcaption{display:flex;justify-content:space-between;gap:12px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);padding-top:12px}
+@media (max-width:640px){
+  .gallery{grid-template-columns:1fr}
+  .gallery figure:nth-child(2){grid-row:auto}
+  .gallery figure:nth-child(2) .media-frame{aspect-ratio:3/4;flex:none}
+}
+
+/* steps */
+/* starting recipes - three photo-led cards, one shared square frame so a mug
+   shot, a glass shot and whatever fills the third slot read as one set. See
+   the HOUSE DRINKS comment in how-to-use.html for why the frame is forced to
+   1:1 rather than sized to each source photo: a 4:5 portrait crop on the mug
+   photo lost the rim and read as an abstract green blur, tested side by side
+   against the square crop before deciding - keep 1:1 if new photos are added. */
+.recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,36px);margin-top:clamp(28px,4vh,44px)}
+.recipes .media-frame{display:block;aspect-ratio:1/1;margin-bottom:18px}
+.recipes .media-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.recipe figcaption .num{font-family:var(--disp);font-size:1.15rem;color:var(--copper-deep);display:block;margin-bottom:2px}
+.recipe figcaption h3{font-family:var(--disp);font-size:1.3rem;margin-bottom:8px}
+.recipe .spec{font-size:.82rem;color:var(--stone);margin-bottom:8px}
+.recipe .spec b{color:var(--aub-ink);font-weight:400}
+.recipe figcaption p:last-child{font-size:.94rem}
+@media (max-width:820px){.recipes{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,34px)}
+.step{position:relative}
+.step .num{font-family:var(--disp);font-size:2.9rem;font-weight:500;color:var(--aub);line-height:1;display:block;margin-bottom:12px}
+.step h3{font-family:var(--disp);font-size:1.4rem;margin-bottom:8px}
+.step p{font-size:.92rem;color:var(--stone)}
+.step::after{content:"";position:absolute;top:22px;right:-16px;width:32px;height:1px;background:var(--copper-soft)}
+.step:last-child::after{display:none}
+@media (max-width:1000px){.steps--4 .step:nth-child(2n)::after{display:none}}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.step::after{display:none}}
+
+/* ---------- order / buy box ---------- */
+.order{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,4.5vw,72px);align-items:center}
+#order .order{grid-template-columns:.85fr 1.15fr}
+#order .stage{max-width:440px;justify-self:center;width:100%}
+/* The cut-out carries its own transparency, so it wants the page ground rather
+   than a filled, shadowed photo frame, and contain rather than cover. */
+.stage--cut .media-frame{background:none;box-shadow:none;border-radius:0;aspect-ratio:1303/1400}
+.stage--cut .media-frame img{width:100%;height:100%;object-fit:contain}
+.buybox{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(26px,4vw,44px);box-shadow:var(--shadow-sm)}
+.buybox .no{font-family:var(--quote);font-style:italic;color:var(--copper);font-size:1.05rem}
+.buybox h1,.buybox h2{font-family:var(--disp);font-size:clamp(1.7rem,3vw,2.3rem);margin:6px 0 2px}
+.buybox .variant{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.price{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px}
+.price b{font-family:var(--disp);font-weight:500;font-size:2.4rem;color:var(--aub-deep)}
+.price span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+/* Preorder: the list price sits quietly beside the live one — a fact, not
+   a discount shout. No badge, no colour, per the no-promo-language rule. */
+.price s{font-family:var(--disp);font-size:1.4rem;color:var(--stone);text-decoration-thickness:1px}
+.buybox .preorder{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--copper-deep)}
+.inc{margin:20px 0 24px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.inc li{display:flex;justify-content:space-between;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:.92rem}
+.inc li span{color:var(--stone);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+/* the last line read before the button: humility then certainty */
+.buybox .closer{margin:0 0 20px;color:var(--aub-ink);font-size:.95rem;line-height:1.5}
+.buybox .warranty-notice{margin:0 0 20px;color:var(--aub-ink);font-size:.95rem;line-height:1.5}
+.buybox .warranty-notice .textlink{margin-left:2px}
+.paynote{margin:12px 0 0;font-size:.84rem;line-height:1.5;color:var(--stone);text-align:center}
+.assure{display:grid;gap:10px;margin-top:20px}
+.assure a{text-decoration:underline;text-underline-offset:2px}
+.assure span{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--stone)}
+.assure svg{width:18px;height:18px;color:var(--copper);flex:none}
+/* #order .order above is an ID selector, so the stacking rule has to match it
+   or the section stays two-column on phones and squeezes the buy box. */
+@media (max-width:860px){.order,#order .order{grid-template-columns:1fr}.order .stage{max-width:440px;width:100%;justify-self:center}}
+/* Buy box comes first in the HTML so price and button lead on phones and for
+   keyboard users; the picture still sits on the left on wide screens. */
+@media (min-width:861px){#order .stage{order:-1}}
+/* On phones the buy box is the whole point of this section — the two product
+   shots are already covered by the gallery above, so drop them and give the
+   box the full width of the screen. */
+@media (max-width:700px){
+  /* the stage carries the video now, so it stays: only the small case shot goes */
+  #order .buy-thumb{display:none}
+  #order .wrap{padding-inline:12px}
+  .buybox{padding:26px 18px}
+}
+
+/* ---------- stockists ---------- */
+.stockists{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.stockists li{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding:18px 2px;border-bottom:1px solid var(--line-soft)}
+.stockists li:first-child{border-top:1px solid var(--line)}
+.stockists b{font-family:var(--disp);font-weight:500;font-size:1.3rem;letter-spacing:0;
+  -webkit-text-stroke-width:.013em}
+.stockists span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.stockists .textlink{margin-left:auto}
+.empty{color:var(--stone);max-width:52ch;border-top:1px solid var(--line);padding-top:20px}
+
+/* ---------- prose blocks (the longer narrative sections) ---------- */
+.prose{max-width:64ch}
+.prose p+p{margin-top:16px}
+.warranty-list{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.warranty-list li{position:relative;padding-left:22px}
+.warranty-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--copper-deep)}
+.legal-caps{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.7;text-transform:uppercase}
+.prose b{color:var(--aub-ink);font-weight:400}
+.mood-sub{margin-top:18px;max-width:52ch;color:rgba(237,228,216,.72);font-size:clamp(.95rem,1.3vw,1.1rem)}
+.mood--light .mood-sub{color:var(--stone)}
+/* the method now runs four steps, not three */
+.steps--4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.steps--4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps--4{grid-template-columns:1fr}}
+
+/* ---------- spec plate ---------- */
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px clamp(18px,3vw,32px);display:flex;flex-wrap:wrap;gap:10px 0;justify-content:space-between;box-shadow:var(--shadow-sm)}
+.plate span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);padding-right:12px}
+.plate span b{color:var(--aub-ink);font-weight:400}
+.plate .no{font-family:var(--quote);font-style:italic;font-size:.95rem;color:var(--copper);text-transform:none;letter-spacing:.06em}
+@media (max-width:860px){.plate{justify-content:flex-start;gap:10px 24px}}
+
+/* ---------- Q&A ---------- */
+.qa{max-width:840px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-of-type{border-top:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:21px 4px;font-size:1.04rem;font-weight:400;color:var(--aub-ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--copper);font-size:1.3rem;font-weight:300;transition:transform .3s var(--ease);flex:none}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa .a{padding:0 4px 22px;font-size:.95rem;color:var(--stone);max-width:66ch}
+.qa .a a{color:var(--copper-deep);border-bottom:1px solid var(--copper-deep)}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:var(--plum);color:var(--bone);position:relative;overflow:hidden;text-align:center}
+.cta-band h2{color:var(--bone-bright)}
+.cta-band h2 em{color:var(--copper-soft)}
+.cta-band .lead{color:rgba(237,228,216,.7)}
+.cta-band .eyebrow{color:var(--copper-soft)}
+.cta-band .btn-outline{color:var(--bone);border-color:rgba(237,228,216,.45)}
+.cta-band .btn-outline:hover{background:var(--bone);color:var(--aub-deep);border-color:var(--bone)}
+.cta-band .btn-gold,.cta-band .btn-primary{background:var(--bone);color:var(--aub-deep)}
+.cta-band .btn-gold:hover,.cta-band .btn-primary:hover{background:var(--bone-bright);color:var(--aub-deep)}
+.cta-band .glow{position:absolute;inset:0;background:radial-gradient(50% 80% at 50% 0%,rgba(237,228,216,.1),transparent 70%);pointer-events:none}
+.cta-band .inner{position:relative;max-width:640px;margin-inline:auto}
+.cta-band h2{margin-bottom:14px}
+.cta-band .lead{margin-bottom:30px}
+.cta-band h2 + .cta{margin-top:30px}
+
+/* ---------- subpage hero ---------- */
+.pagehero{background:linear-gradient(180deg,var(--paper),var(--bone-deep));border-bottom:1px solid var(--line-soft);padding-block:clamp(52px,8vh,100px);text-align:center}
+.pagehero .inner{max-width:none}
+.pagehero .inner>.lead,.pagehero .inner>p{max-width:680px;margin-inline:auto}
+.pagehero h1.display{max-width:22ch;margin-inline:auto;font-size:clamp(1.85rem,8.2vw,4.4rem)}
+.pagehero p{margin-top:18px}
+
+/* ---------- forms ---------- */
+.form{display:grid;gap:18px;max-width:560px}
+.form label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:8px}
+.form input,.form textarea,.form select{width:100%;padding:14px 16px;background:#fff;border:1px solid #857d76;border-radius:var(--radius);font-family:var(--util);font-size:1rem;color:var(--aub-ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--copper);box-shadow:0 0 0 3px rgba(176,113,79,.35)}
+.form ::placeholder{color:var(--stone);opacity:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.formnote{font-size:.8rem;color:var(--stone)}
+.formcard{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius-lg);padding:clamp(24px,4vw,40px);box-shadow:var(--shadow-sm)}
+
+/* ---------- footer ---------- */
+footer{background:var(--plum);color:var(--bone);padding-block:clamp(46px,7vh,80px);margin-top:clamp(30px,6vh,70px)}
+footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start;padding-bottom:36px;border-bottom:1px solid rgba(237,228,216,.14)}
+footer .brand img{height:48px}
+footer .brand .wordmark{color:var(--bone)}
+footer .tag{color:rgba(237,228,216,.62);font-size:.92rem;max-width:300px;margin-top:14px}
+footer .fnav{display:flex;gap:clamp(16px,3vw,34px);flex-wrap:wrap}
+footer .fnav a{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,228,216,.66);transition:color .3s var(--ease)}
+footer .fnav a:hover{color:var(--copper-soft)}
+footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,228,216,.6)}
+
+/* ---------- founder note / story ---------- */
+.founder{text-align:center;max-width:780px;margin-inline:auto}
+.founder blockquote{font-family:var(--quote);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.35;color:var(--aub-deep)}
+.bg-deep .founder blockquote{color:var(--bone-bright)}
+.founder blockquote::before{content:"“";display:block;font-size:3rem;color:var(--copper);line-height:.6;margin-bottom:14px}
+.founder cite{display:block;margin-top:20px;font-style:normal;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+.bg-deep .founder cite{color:rgba(237,228,216,.6)}
+.story p+p{margin-top:14px}
+.story .pull{font-family:var(--quote);font-style:italic;font-size:1.35rem;color:var(--aub-deep);border-left:2px solid var(--copper);padding-left:18px;margin-top:22px}
+
+/* ---------- journal / articles ---------- */
+.article{max-width:760px;margin-inline:auto}
+.article .meta{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:26px}
+.article h2{font-family:var(--disp);font-size:clamp(1.5rem,2.6vw,2rem);margin:38px 0 12px}
+.article h3{font-size:1.05rem;font-weight:400;margin:26px 0 8px}
+.article p{color:var(--stone);margin-bottom:14px}
+.article b,.article strong{color:var(--aub-ink);font-weight:400}
+.article ul,.article ol{margin:6px 0 18px 20px;color:var(--stone);display:grid;gap:8px}
+.article a{color:var(--copper-deep);border-bottom:1px solid var(--copper-deep)}
+.article table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+.article th,.article td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--stone)}
+.article th{color:var(--aub-ink);font-weight:400;background:var(--paper)}
+.table-scroll{overflow-x:auto}
+.jlist{max-width:840px}
+.jlist a.jrow{display:block;padding:24px 4px;border-bottom:1px solid var(--line)}
+.jlist a.jrow:first-of-type{border-top:1px solid var(--line)}
+.jlist .jrow h2{font-family:var(--disp);font-size:1.5rem;margin-bottom:6px;transition:color .3s var(--ease)}
+.jlist .jrow:hover h2{color:var(--copper)}
+.jlist .jrow p{color:var(--stone);font-size:.95rem;max-width:66ch}
+
+
+/* ---------- demonstration: fill · press · pour ---------- */
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,34px)}
+.demo-step{margin:0}
+.demo-step .media-frame{display:block;aspect-ratio:4/5}
+.demo-step .media-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.demo-step figcaption{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start;padding-top:16px}
+.demo-step figcaption b{font-family:var(--disp);font-weight:500;font-size:1.6rem;color:var(--copper);line-height:1}
+.demo-step figcaption strong{display:block;font-weight:400;font-family:var(--disp);font-size:1.35rem;color:var(--aub-deep);margin-bottom:2px}
+.demo-step figcaption span{font-size:.94rem;color:var(--stone)}
+.demo-note{margin-top:clamp(24px,3vh,34px);font-size:.94rem;color:var(--stone)}
+@media (max-width:760px){.demo{grid-template-columns:1fr;gap:26px}}
+
+/* ---------- product showcase ---------- */
+/* Diptych: the cycle video and the finished cup, both 3:4 and both uncropped.
+   Equal columns so the two panels match in height. The old 1.05/.95 split
+   existed to give the lead video more room than a stack of small tiles. */
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,30px);align-items:start}
+/* start, not stretch: the lead frame is a fixed 3:4 to match the cut, so
+   stretching only added dead space beneath it. */
+.showcase figure{margin:0;display:flex;flex-direction:column}
+.showcase .media-frame{display:block;overflow:hidden}
+.showcase .media-frame img,.showcase .media-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.sc-lead .media-frame{aspect-ratio:3/4}
+/* Cut-out panel: the cup is masked off its background, so it floats on the page
+   ground instead of sitting in a photographic frame. No fill, no shadow, no
+   crop - object-fit:contain, because cropping is exactly what we removed. */
+.sc-cut .media-frame{background:none;box-shadow:none;border-radius:0;display:grid;place-items:center;padding:clamp(4px,1.4vw,20px)}
+.sc-cut .media-frame img{width:100%;height:100%;object-fit:contain}
+.sc-lead figcaption{padding-top:10px}
+.sc-side{display:grid;gap:clamp(18px,2.6vw,30px);align-content:space-between}
+.sc-side .media-frame{aspect-ratio:16/9}
+/* Supporting detail, not a hero: full-bleed it ran ~740px tall under the
+   stats and dominated the section. Capped to the width of a showcase
+   panel so it reads as one more image on the page. */
+.wide-detail{margin:clamp(28px,4vh,44px) 0 0;max-width:min(360px,100%)}
+/* the cropped photograph's own ratio, so nothing is cropped again in CSS */
+.wide-detail .media-frame{display:block;overflow:hidden;border-radius:var(--radius-lg);aspect-ratio:1200/1124}
+.wide-detail img{width:100%;height:100%;object-fit:cover;display:block}
+.wide-detail figcaption{padding-top:10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.showcase figcaption{padding-top:10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+@media (min-width:861px){
+  /* Two side tiles, not three: at 16/9 they stopped ~230px short of the lead
+     frame and the column read unfinished. 3/2 makes two tiles plus a caption
+     each land within ~15px of the 3:4 lead, and space-between absorbs the
+     rest. Don't try to stretch the column instead: .showcase rows are
+     content-sized, so a 1fr row inside a stretched item feeds its own height
+     back into the row and both tiles grow to full height. Both cuts are 3:4
+     portrait, so the taller crop also discards less of the original. */
+  .sc-side .media-frame{aspect-ratio:3/2}
+}
+@media (max-width:860px){
+  .showcase{grid-template-columns:1fr}
+  /* the cut is exactly 3:4, so the frame matches it and nothing is cropped */
+  /* The 270px cap here existed only because the old cut was a 760px master.
+     The current one is 1080px wide: full width inside .wrap is 350 CSS px on
+     a 390px phone, which is 1050 real pixels at 3x — under the source, so it
+     downsamples. Wider AND sharper; do not reinstate the cap without
+     checking the master's width first. */
+}
+
+/* ---------- presets ---------- */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px)}
+.preset{border-top:1px solid var(--line);padding-top:22px}
+.prose + .presets{margin-top:clamp(28px,4vh,44px)}
+.preset .pvol{font-family:var(--disp);font-size:clamp(2.6rem,5vw,3.6rem);line-height:1;color:var(--aub);display:block}
+@media (min-width:761px){.preset .pvol{white-space:nowrap}}
+@media (min-width:761px) and (max-width:1000px){.preset .pvol{font-size:clamp(2rem,4vw,3.6rem)}}
+.preset .pvol i{font-style:normal;font-family:var(--util);font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-left:6px;vertical-align:super}
+.preset h3{font-family:var(--disp);font-size:1.3rem;margin:14px 0 6px}
+.preset p{font-size:.94rem;color:var(--stone)}
+.preset.feature{border-top-color:var(--copper)}
+@media (max-width:760px){.presets{grid-template-columns:1fr;gap:26px}}
+
+/* ---------- use cases ---------- */
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px)}
+.use{border-top:1px solid var(--line);padding-top:18px}
+.use b{display:block;font-family:var(--disp);font-weight:500;font-size:1.35rem;color:var(--aub-deep);margin-bottom:6px}
+.use p{font-size:.92rem;color:var(--stone)}
+@media (max-width:860px){.uses{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.uses{grid-template-columns:1fr}}
+
+/* ---------- purchase ---------- */
+.buy-thumb{display:block;margin-top:14px;max-width:52%}
+.buy-thumb img{width:100%;border-radius:var(--radius);border:1px solid var(--line-soft)}
+.buybox .variant{margin-bottom:2px}
+
+/* ---------- FAQ measure ---------- */
+#qa .qa{max-width:760px}
+
+.sc-lead video{background:var(--aub-deep)}
+
+/* ---------- print ---------- */
+/* Used by warranty.html's "Print this page" button, but written generically
+   so any page prints its actual content instead of chrome and video. */
+@media print{
+  .skip-link,.announce,header.top,nav.subnav,.cta-band,footer,.print-actions,.vid-toggle,video{display:none!important}
+  body{background:#fff;color:#000}
+  a{color:inherit;text-decoration:underline}
+  section{padding-block:14px}
+}
+
+/* ---------- enlarged text: never force sideways scrolling ---------- */
+body{overflow-wrap:break-word}
+.fnav a,.textlink,.btn,.qa .a a,.form label{overflow-wrap:anywhere;max-width:100%}
+.qa summary{overflow-wrap:anywhere}
+.cols>*,.order>*,.ws-grid>*,.two>*{min-width:0}
+
+/* ---------- Shopify theme only ----------
+   Everything above is generated from site/assets/css/site.css by
+   .github/scripts/sync_theme.py. Edit that file (or theme-only.css for the
+   rules below), then run the script. */
+/* .split: used by sections/main-cart.liquid and how-it-works.liquid */
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.split h2.display{font-size:clamp(2.3rem,4.6vw,3.6rem);letter-spacing:0}
+.split .lead{margin-top:16px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:26px}}
+.qty{width:5em;padding:8px;margin-left:8px;background:#fff;border:1px solid #857d76;border-radius:var(--radius);font:inherit}
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+@media (max-width:860px){.ws-grid{grid-template-columns:1fr}}
+
+/* product page: extra photos and the description from the Shopify admin */
+.product-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.product-thumbs img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.product-desc{margin:22px 0;font-size:1rem;line-height:1.65}
+.product-desc p+p{margin-top:12px}
+
+/* accessibility button: snippets/accessibility-widget.liquid. Panel sizes are
+   in px on purpose, so the controls stay put while the text setting changes. */
+.a11y{position:fixed;left:16px;bottom:16px;z-index:60;font-family:var(--util)}
+.a11y-open{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--bone-bright);background:var(--plum);color:var(--bone-bright);cursor:pointer;box-shadow:var(--shadow-md)}
+.a11y-open svg{width:28px;height:28px}
+.a11y-panel{position:absolute;left:0;bottom:60px;width:min(290px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow-y:auto;padding:18px;background:#fff;color:var(--aub-deep);border:1px solid #857d76;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);font-size:16px;line-height:1.4;font-weight:400}
+.a11y-panel[hidden]{display:none}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.a11y-head h2{font:500 19px/1.2 var(--util);letter-spacing:0}
+.a11y button:focus-visible,.a11y a:focus-visible{outline:3px solid var(--copper-deep);outline-offset:2px}
+.a11y-open:focus-visible{border-radius:50%}
+.a11y-close{width:36px;height:36px;padding:8px;border:0;background:none;color:inherit;cursor:pointer}
+.a11y-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.a11y-sizes button,.a11y-opt,.a11y-reset{min-height:46px;border:1px solid #857d76;border-radius:var(--radius);background:#fff;color:inherit;font:400 16px/1.3 var(--util);cursor:pointer}
+.a11y-sizes [data-size="1"]{font-size:20px}
+.a11y-sizes [data-size="2"]{font-size:25px}
+.a11y-opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;margin-bottom:8px;text-align:left}
+.a11y-opt::after{content:"Off";content:"Off" / "";font-size:14px}
+.a11y-opt[aria-pressed="true"]::after{content:"On";content:"On" / ""}
+.a11y-sizes [aria-pressed="true"],.a11y-opt[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.a11y-reset{width:100%}
+.a11y-note{margin-top:12px;text-align:center}
+.a11y-note a{display:inline-block;padding:4px;text-decoration:underline}
+@media (forced-colors:active){.a11y-sizes [aria-pressed="true"],.a11y-opt[aria-pressed="true"]{outline:3px solid Highlight}}
+@media print{.a11y{display:none!important}}
+
+.a11y-size1{font-size:115%}
+.a11y-size2{font-size:130%}
+.a11y-size1 body,.a11y-size2 body{font-size:1.03rem}
+.a11y-font{--disp:Jost,system-ui,sans-serif;--quote:Jost,system-ui,sans-serif}
+.a11y-links main a:not(.btn),.a11y-links footer a:not(.brand){text-decoration:underline;text-underline-offset:3px}
+.a11y-still{scroll-behavior:auto}
+.a11y-still *,.a11y-still *::before,.a11y-still *::after{animation:none!important;transition:none!important}
+.a11y-contrast{--bone-page:#fff;--paper:#fff;--bone-deep:#fff;--mat:#fff;--stone:#2b2433;--aub-ink:#140e1b;--copper:#6b3a20;--copper-deep:#6b3a20;--plum:#140e1b;--copper-soft:#ffe3d2;--copper-bright:#ffd0b0;--bone:#fff;--bone-bright:#fff;--line:rgba(20,14,27,.6);--line-soft:rgba(20,14,27,.45)}
+.a11y-contrast body{font-weight:400}
+.a11y-contrast main :is(p,li,span,dd,dt,summary,label,small){opacity:1}
+.a11y-contrast footer,.a11y-contrast footer *{color:#fff;opacity:1}
+
+/* room for the fixed accessibility button, so it never covers the Prop 65
+   warning at the end of the page or a focused footer link */
+html{scroll-padding-bottom:80px}
+footer{padding-bottom:88px}
+/* returns notice: must be easy to read before buying */
+.buybox p.paynote,.order p.paynote,p.paynote{font-size:1rem;font-weight:400;color:var(--aub-ink)}
+p.paynote a{text-decoration:underline;text-underline-offset:2px}
+/* seller name and address, shown before payment */
+.seller{margin-top:12px;font-size:1rem;font-weight:400;line-height:1.5;color:var(--aub-ink);text-align:center}
+.seller a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+footer .seller{margin-top:26px;text-align:left;color:var(--bone)}
+/* cookie preferences: a button that looks like the footer links */
+.cookie-prefs{padding:0;border:0;background:none;font:inherit;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,228,216,.66);cursor:pointer}
+.cookie-prefs:hover{color:var(--copper-soft)}
+.cookie-prefs[hidden]{display:none}
+.a11y-contrast footer .cookie-prefs{color:#fff}

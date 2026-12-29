@@ -1,0 +1,23 @@
+<section class="mood{% if section.settings.light %} mood--light{% endif %}" aria-label="{{ section.settings.line_a | strip_html | escape }}">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 1600 }}" alt="{{ section.settings.image.alt | default: '' | escape }}" width="1400" height="786" loading="lazy">
+  {%- else -%}
+    <img src="{{ 'photo-spout.webp' | asset_url }}" alt="The brushed interior of the Matcha Sous mixing cup" width="1200" height="800" loading="lazy">
+  {%- endif -%}
+  <div class="mood-inner">
+    <p class="mood-line">{{ section.settings.line_a }}<br><em>{{ section.settings.line_b }}</em></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Full-width band",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "line_a", "label": "First line" },
+    { "type": "text", "id": "line_b", "label": "Second line (italic)" },
+    { "type": "checkbox", "id": "light", "label": "Light treatment", "default": false }
+  ],
+  "presets": [{ "name": "Full-width band" }]
+}
+{% endschema %}

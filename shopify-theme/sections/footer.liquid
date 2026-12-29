@@ -1,0 +1,73 @@
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="{{ routes.root_url }}" aria-label="Matcha Sous, home">
+          <img src="{{ 'wordmark.png' | asset_url }}" alt="Matcha Sous" width="136" height="48">
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="tag">{{ section.settings.tagline }}</p>
+        {%- endif -%}
+      </div>
+      <nav class="fnav" aria-label="Footer">
+        {%- if section.settings.custom_menu != blank and section.settings.custom_menu.links.size > 0 -%}
+          {%- for link in section.settings.custom_menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+        {%- else -%}
+          <a href="/#order">Shop</a><a href="/pages/how-it-works">How it works</a><a href="/pages/our-story">Our story</a><a href="/pages/faq">FAQ</a><a href="/pages/where-to-buy">Where to buy</a><a href="/pages/wholesale">Wholesale</a><a href="/pages/limited-warranty">Limited Warranty</a><a href="/pages/terms-of-sale">Terms of sale</a><a href="/pages/privacy-policy">Privacy</a><a href="/pages/data-sharing-opt-out">Your Privacy Choices</a><a href="/pages/accessibility">Accessibility</a>
+        {%- endif -%}
+        {%- if section.settings.email != blank -%}
+          <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+        {%- endif -%}
+        {%- comment -%} Opens Shopify's cookie preferences. privacyBanner exists only while the cookie banner is on, so the button stays hidden without it. {%- endcomment -%}
+        <button class="cookie-prefs" type="button" hidden>Cookie preferences</button>
+      </nav>
+    </div>
+    {% render 'seller-line' %}
+    <div class="fine">
+      <span>&copy; {{ 'now' | date: '%Y' }} Matcha Sous&trade;. All rights reserved.</span>
+      {%- if shop.enabled_payment_types.size > 0 -%}<span>{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }} {% endfor -%}</span>{%- endif -%}
+    </div>
+    {%- comment -%}
+      PROP 65 full text. The buy box carries a short link marked WARNING that
+      points at #prop65 - this is what it points to. Footer.liquid renders on
+      every page, which is correct here: the id has to exist wherever the link
+      might be clicked from, and a buyer can land on the product page directly.
+      Keep p65_chemical/p65_harm identical to the matching settings in
+      sections/buy-box.liquid - the link's destination has to say what the
+      link promised. Blanking this hides the block; also blank the link in
+      buy-box.liquid so it stops pointing at nothing.
+    {%- endcomment -%}
+    {%- if section.settings.p65_chemical != blank -%}
+      <div class="p65-full" id="prop65">
+        <svg class="p65-mark" viewBox="0 0 24 22" role="img" aria-label="Warning symbol"><path d="M12 1.6 22.6 20H1.4Z" fill="#ffed00" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.7v6.1" stroke="#000" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.3"/></svg>
+        <span><b>WARNING:</b> This product can expose you to chemicals including {{ section.settings.p65_chemical }}, which is known to the State of California to cause {{ section.settings.p65_harm }}. For more information go to <a href="https://www.P65Warnings.ca.gov" rel="nofollow noopener" target="_blank">www.P65Warnings.ca.gov</a>.</span>
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+<script>
+  window.addEventListener('load', function () {
+    var b = document.querySelector('.cookie-prefs'), tries = 0;
+    (function check() {
+      if (window.privacyBanner && privacyBanner.showPreferences) {
+        b.hidden = false;
+        b.addEventListener('click', function () { privacyBanner.showPreferences(); });
+      } else if (tries++ < 20) { setTimeout(check, 500); }
+    })();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline" },
+    { "type": "link_list", "id": "custom_menu", "label": "Menu (blank: the standard page links)" },
+    { "type": "text", "id": "email", "label": "Contact email", "default": "care@matchasous.com" },
+    { "type": "header", "content": "California Proposition 65" },
+    { "type": "paragraph", "content": "Full warning text, linked from the buy box's WARNING link. Must match that section's chemical/harm settings exactly - this is the destination, not a second, independent warning." },
+    { "type": "text", "id": "p65_chemical", "label": "Chemical named in the warning", "default": "DEHP", "info": "Must match the buy box section. Leave blank to hide." },
+    { "type": "text", "id": "p65_harm", "label": "Harm wording", "default": "cancer and birth defects or other reproductive harm", "info": "Must match the buy box section exactly." }
+  ]
+}
+{% endschema %}

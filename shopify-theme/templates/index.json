@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "cycle": {
+      "type": "sous-cycle"
+    },
+    "steps": {
+      "type": "ritual-steps"
+    },
+    "control": {
+      "type": "control"
+    },
+    "origin": {
+      "type": "origin"
+    },
+    "marks": {
+      "type": "box-marks",
+      "blocks": {
+        "m1": {
+          "type": "mark",
+          "settings": {
+            "icon": "spiral",
+            "line_one": "Smoother",
+            "line_two": "texture"
+          }
+        },
+        "m2": {
+          "type": "mark",
+          "settings": {
+            "icon": "touch",
+            "line_one": "One-touch",
+            "line_two": "operation"
+          }
+        },
+        "m3": {
+          "type": "mark",
+          "settings": {
+            "icon": "cup",
+            "line_one": "More repeatable",
+            "line_two": "preparation"
+          }
+        },
+        "m4": {
+          "type": "mark",
+          "settings": {
+            "icon": "drop",
+            "line_one": "Easy-clean",
+            "line_two": "design"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    "buy": {
+      "type": "buy-box",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "item": "Stainless-steel mixing cup with silicone sleeve"
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "item": "Three saved settings"
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "item": "Eighteen adjustable speeds"
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "item": "40, 80 and 120 ml etched guides"
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "item": "Automatic Sous Cycle™"
+          }
+        },
+        "i6": {
+          "type": "item",
+          "settings": {
+            "item": "Cordless, USB-C rechargeable (unplug before use)"
+          }
+        },
+        "i7": {
+          "type": "item",
+          "settings": {
+            "item": "Hand-wash only, not dishwasher safe"
+          }
+        },
+        "b1": {
+          "type": "box_item",
+          "settings": {
+            "item": "Matcha Sous mixing base"
+          }
+        },
+        "b2": {
+          "type": "box_item",
+          "settings": {
+            "item": "Mixing cup"
+          }
+        },
+        "b3": {
+          "type": "box_item",
+          "settings": {
+            "item": "Mixing whisk"
+          }
+        },
+        "b4": {
+          "type": "box_item",
+          "settings": {
+            "item": "USB-C charging cable"
+          }
+        },
+        "b5": {
+          "type": "box_item",
+          "settings": {
+            "item": "User manual"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "Matcha Sous"
+      }
+    },
+    "chasen": {
+      "type": "chasen"
+    },
+    "closing": {
+      "type": "cta-band"
+    }
+  },
+  "order": [
+    "hero",
+    "cycle",
+    "steps",
+    "control",
+    "origin",
+    "marks",
+    "buy",
+    "chasen",
+    "closing"
+  ]
+}

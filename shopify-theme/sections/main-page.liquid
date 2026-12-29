@@ -1,0 +1,24 @@
+{%- comment -%}
+  The pages below live in the theme (snippets/page-*.liquid), so their text is
+  updated from GitHub. In Shopify each one only needs a blank page with the
+  matching title. Any other page shows what is typed in the Shopify admin.
+{%- endcomment -%}
+{%- case page.handle -%}
+  {%- when 'how-it-works' -%}{%- render 'page-how-it-works' -%}
+  {%- when 'our-story' -%}{%- render 'page-our-story' -%}
+  {%- when 'faq' -%}{%- render 'page-faq' -%}
+  {%- when 'wholesale' -%}{%- render 'page-wholesale' -%}
+  {%- when 'where-to-buy' -%}{%- render 'page-where-to-buy' -%}
+  {%- when 'limited-warranty' -%}{%- render 'page-limited-warranty' -%}
+  {%- when 'terms-of-sale' -%}{%- render 'page-terms-of-sale' -%}
+  {%- when 'privacy-policy' -%}{%- render 'page-privacy-policy' -%}
+  {%- when 'accessibility' -%}{%- render 'page-accessibility' -%}
+  {%- else -%}
+    <section aria-label="{{ page.title | escape }}">
+      <div class="wrap">
+        <div class="head head--idx"><div class="head-body"><h1 class="display">{{ page.title | escape }}</h1></div></div>
+        <div class="article">{{ page.content }}</div>
+      </div>
+    </section>
+{%- endcase -%}
+{% schema %}{ "name": "Page" }{% endschema %}
