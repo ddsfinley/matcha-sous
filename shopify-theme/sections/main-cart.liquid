@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="head head--idx"><div class="head-body"><h1 class="display">Your cart.</h1></div></div>
     {%- if cart.item_count > 0 -%}
-      <form action="{{ routes.cart_url }}" method="post" novalidate>
+      <form action="{{ routes.cart_url }}" method="post">
         <div class="qa">
           {%- for item in cart.items -%}
             <div class="split-item" style="align-items:center">
@@ -11,7 +11,7 @@
                 <h2>{{ item.product.title | escape }}</h2>
                 <p>{{ item.variant.title | remove: 'Default Title' }} · {{ item.final_line_price | money }}</p>
                 <p><label for="q{{ forloop.index }}" class="muted">Qty<span class="sr-only"> of {{ item.title | escape }}</span></label>
-                  <input id="q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="qty">
+                  <input id="q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" max="20" class="qty">
                   <a class="textlink" style="margin-left:14px" href="{{ item.url_to_remove }}">Remove<span class="sr-only"> {{ item.title | escape }}</span></a>
                 </p>
               </div>
@@ -25,7 +25,7 @@
             <button class="btn btn-primary btn-lg" type="submit" name="checkout">Checkout</button>
           </div>
         </div>
-        <p class="paynote" style="margin-top:14px">Plus $10 flat US shipping. Any sales tax is shown at checkout. Ships in 1 to 2 business days. Cancel any time before it ships for a full refund. No returns for change of mind after it ships. <a href="/pages/terms-of-sale">Terms of sale</a></p>
+        <p class="paynote" style="margin-top:14px">Plus $10 US shipping per unit. For more than 20, write to <a href="mailto:care@matchasous.com">care@matchasous.com</a>. Any sales tax is shown at checkout. Ships in 1 to 2 business days. Cancel any time before it ships for a full refund. No returns for change of mind after it ships. <a href="/pages/terms-of-sale">Terms of sale</a></p>
         {% render 'seller-line' %}
       </form>
     {%- else -%}
